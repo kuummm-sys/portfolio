@@ -70,6 +70,15 @@ button{font-family:inherit}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{font-family:var(--latin);font-size:26px;font-weight:500;letter-spacing:-.01em;text-decoration:none}
 .site-header .btn{min-height:48px;padding:0 22px;font-size:15px}
+.site-header .service-nav{display:flex;align-items:center;gap:clamp(8px,2vw,24px);font-size:14px;white-space:nowrap}
+@media(max-width:460px){
+  .site-header .service-nav{gap:8px;font-size:13px}
+  .site-header .service-nav .btn{padding-inline:10px;font-size:13px}
+}
+@media(max-width:350px){
+  .site-header .wrap{height:auto;min-height:68px;flex-wrap:wrap;gap:4px;padding-block:6px}
+}
+
 
 /* hero */
 .hero{padding:44px 0 52px;background:var(--paper)}
@@ -661,7 +670,12 @@ html{line-break:strict}
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">Arpeda</a>
-    <a class="btn btn-ghost" href="/contact/">相談する</a>
+    <nav class="service-nav" aria-label="メインメニュー">
+      <a href="/services/">サービス</a>
+      <a href="/#price">料金</a>
+      <a href="/works/">実績</a>
+      <a class="btn btn-ghost" href="/contact/">相談する</a>
+    </nav>
   </div>
 </header>
 
