@@ -61,10 +61,16 @@
       var num = carousel.querySelector('.car-count b');
       var btns = carousel.querySelectorAll('.car-btn');
       var cur = -1, n = slides.length;
+      // scroll-padding が calc()/max() のままだと数値に読めないので、そのときは1枚目の左の位置から求める
+      function padLeft() {
+        var v = parseFloat(getComputedStyle(track).scrollPaddingLeft);
+        if (!isNaN(v)) return v;
+        return slides.length ? slides[0].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft : 0;
+      }
       if (bar) bar.style.setProperty('--w', (100 / n) + '%');
       function active() {
         if (track.scrollWidth <= track.clientWidth + 4) return 0;
-        var left = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).scrollPaddingLeft || 0);
+        var left = track.getBoundingClientRect().left + padLeft();
         var best = 0, d = Infinity;
         slides.forEach(function (s, i) { var x = Math.abs(s.getBoundingClientRect().left - left); if (x < d) { d = x; best = i; } });
         // 右端まで送ったら最後を選ぶ
@@ -81,8 +87,9 @@
       }
       function go(i) {
         i = Math.max(0, Math.min(n - 1, i));
-        var pad = parseFloat(getComputedStyle(track).scrollPaddingLeft || 0);
-        track.scrollTo({ left: slides[i].offsetLeft - pad, behavior: motion ? 'smooth' : 'auto' });
+        var pad = padLeft();
+        var x = slides[i].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+        track.scrollTo({ left: x - pad, behavior: motion ? 'smooth' : 'auto' });
       }
       btns.forEach(function (b) { b.addEventListener('click', function () { go(cur + (+b.dataset.dir)); }); });
       track.addEventListener('keydown', function (e) {

@@ -21,8 +21,8 @@ h2{font:900 clamp(26px,3.2vw,38px)/1.4 "Zen Kaku Gothic New"}
 .more:after{content:"→";transition:transform .25s}.more:hover:after{transform:translateX(4px)}
 
 /* header */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+body > header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body > header .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
 .logo{font:900 22px "Zen Kaku Gothic New";display:flex;align-items:center;gap:10px}
 .logo i{width:22px;height:22px;position:relative}
 .logo i:before{content:"";position:absolute;left:3px;top:0;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--teal)}
@@ -290,14 +290,14 @@ html:not(.town-enhanced) .talk .site img { clip-path: none; }
   .steps::after { height: calc(100% - 40px); }
 }
 @media (max-width: 860px) {
-  header nav { gap: clamp(.45rem, 2vw, 1rem); font-size: .83rem; white-space: nowrap; }
-  header nav a:not(.c),footer nav a:not(.c) { display: inline-flex; }
-  header nav .c { padding: .55rem .65rem; }
+  body > header nav { gap: clamp(.45rem, 2vw, 1rem); font-size: .83rem; white-space: nowrap; }
+  body > header nav a:not(.c),footer nav a:not(.c) { display: inline-flex; }
+  body > header nav .c { padding: .55rem .65rem; }
   footer nav { flex-wrap: wrap; gap: .55rem 1rem; }
 }
 @media (max-width: 370px) {
-  header .wrap { height: auto; flex-wrap: wrap; gap: .25rem; padding-block: .45rem; }
-  header nav { width: 100%; justify-content: space-between; }
+  body > header .wrap { height: auto; flex-wrap: wrap; gap: .25rem; padding-block: .45rem; }
+  body > header nav { width: 100%; justify-content: space-between; }
   html { scroll-padding-top: 100px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -312,3 +312,265 @@ html:not(.town-enhanced) .talk .site img { clip-path: none; }
   .service-hero .facts div:first-child { padding-left: 0; }
   .service-hero .facts b { font-size: clamp(14px, 4.35vw, 19px); }
 }
+
+/* Service, work and company pages */
+.town-secondary {
+  --paper: #fff;
+  --paper-2: var(--gray);
+  --blue: var(--teal);
+  --blue-d: var(--teal-d);
+  --graphite: var(--sub);
+  --muted: var(--sub);
+  --jp-serif: "Zen Kaku Gothic New", sans-serif;
+  --sans: "Zen Kaku Gothic New", sans-serif;
+  --latin: "IBM Plex Mono", monospace;
+  --edge: clamp(20px,5vw,48px);
+}
+.town-secondary [hidden] { display: none !important; }
+.town-secondary .page-head { padding-block: clamp(38px,6vw,76px); }
+.town-secondary .page-title { overflow-wrap: anywhere; }
+.town-secondary .page-lead,.town-secondary .section-head p { color: var(--sub); margin-top: .7rem; max-width: 46em; }
+.town-secondary .crumb {
+  margin-bottom: 1.1rem;
+  flex-wrap: wrap;
+  justify-content: start;
+  gap: .5rem;
+  color: var(--sub);
+  font-size: .85rem;
+}
+.town-secondary .crumb a { display: inline-flex; text-decoration: underline; }
+.town-secondary .section,.town-secondary .statement { padding-block: clamp(44px,7vw,86px); }
+.town-secondary #main > :is(.section,.statement):nth-child(even) { background: var(--gray); }
+.town-secondary h2 { overflow-wrap: anywhere; }
+.town-secondary h2 .ph,.town-secondary h1 .ph { max-width: 100%; }
+.town-secondary .section-head { margin-bottom: clamp(18px,3vw,36px); }
+.town-secondary .text-link,.town-secondary :is(.posts-more,.ind-list) a {
+  color: var(--teal-d);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.town-secondary .btn-primary { background: var(--teal); border: 1px solid var(--teal); color: #fff; }
+.town-secondary .btn-primary:hover { background: var(--teal-d); }
+.town-secondary .flow,.town-secondary .ind-list,.town-secondary .tips {
+  display: block;
+  padding-inline-start: 1.25rem;
+}
+.town-secondary li + li { margin-top: .35em; }
+.town-secondary .roles,.town-secondary .merits,.town-secondary .sample-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(16px,3vw,34px);
+}
+.town-secondary :is(.roles,.merits) > * {
+  background: #fff;
+  padding: clamp(18px,3vw,32px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.town-secondary :is(.roles,.merits) ul,.town-secondary .audience ul { padding-inline-start: 1.25rem; margin-top: .65rem; }
+.town-secondary .roles > :only-child { grid-column: 1 / -1; }
+.town-secondary .audience ul { columns: 2; max-width: 48em; }
+.town-secondary .sv-show,.town-secondary .contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  gap: clamp(20px,5vw,60px);
+  align-items: start;
+}
+.town-secondary .sv-show { align-items: center; }
+.town-secondary .sv-figure { border: 1px solid var(--line); border-radius: 14px; padding: clamp(8px,2vw,24px); background: var(--map); }
+.town-secondary .sv-figure svg { width: 100%; height: auto; display: block; }
+.town-secondary .sv-figure .sv-m { display: none; }
+.town-secondary .sv-show-text p,.town-secondary .merits p { color: var(--sub); margin-top: .7rem; }
+.town-secondary .sv-page:not([style*="--k:0"]),.town-secondary :is(.sv-tap,.sv-toast) { opacity: 0; }
+.town-secondary .price-list { border-top: 2px solid var(--ink); margin: 0 0 1rem; }
+.town-secondary .price-list > div,.town-secondary .info > div {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,2.4fr);
+  gap: .5rem 1.5rem;
+  padding: 1rem .25rem;
+  border-bottom: 1px solid var(--line);
+}
+.town-secondary dt { font-weight: 900; }
+.town-secondary dd { min-width: 0; overflow-wrap: anywhere; }
+.town-secondary .sample-grid,.town-secondary .posts { list-style: none; }
+.town-secondary .sample-grid > li { margin: 0; }
+.town-secondary .sample-shot { border: 1px solid var(--line); background: var(--gray); border-radius: 12px; aspect-ratio: 4/3; overflow: hidden; }
+.town-secondary .sample-shot picture { display: block; height: 100%; }
+.town-secondary .sample-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.town-secondary .sample .car-cat { display: block; margin-top: .6rem; }
+.town-secondary .car-open { color: var(--teal-d); font-size: .86rem; text-decoration: underline; text-underline-offset: .2em; }
+.town-secondary .posts { border-top: 2px solid var(--ink); }
+.town-secondary .posts li { border-bottom: 1px solid var(--line); margin: 0; }
+.town-secondary .posts a { display: block; padding-block: .85rem; }
+.town-secondary .posts p { color: var(--sub); }
+.town-secondary .posts-more { margin-top: 1rem; }
+.town-secondary .process-fig { margin-bottom: 1.6rem; }
+.town-secondary .process-fig img { width: 100%; height: auto; border-radius: 12px; }
+.town-secondary .steps li { margin-top: 0; }
+.town-secondary .cta-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-top: 1.4rem;
+  padding: clamp(16px,3vw,28px);
+  background: var(--tl);
+  border-radius: 12px;
+}
+.town-secondary .ind-list { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; list-style: none; padding: 0; }
+.town-secondary .ind-list li { margin: 0; }
+.town-secondary .closing { padding: clamp(40px,6vw,75px) 0 0; }
+.town-secondary .closing-grid > div:first-child { padding: clamp(24px,5vw,56px); border-radius: 20px; background: var(--ink); color: #fff; }
+.town-secondary .closing-grid p { margin: .7rem 0 1.15rem; color: #dce5e7; }
+.town-secondary .closing-fig { display: none; }
+.town-secondary .statement-text { max-width: 42em; font-size: clamp(19px,2.5vw,27px); line-height: 1.9; }
+.town-secondary .statement .w { display: inline-block; }
+.town-secondary .statement-by { margin-top: 1.1rem; color: var(--sub); }
+.town-secondary .info { max-width: 46em; }
+
+.town-contact .cform {
+  display: grid;
+  min-width: 0;
+  gap: 1.2rem;
+  padding: clamp(15px,3vw,34px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.town-contact .field { display: grid; gap: .45rem; min-width: 0; border: 0; }
+.town-contact :is(.field label,.field legend) { font-weight: 700; }
+.town-contact legend { margin-bottom: .45rem; }
+.town-contact .field b { margin-inline-start: .4rem; background: var(--tl); color: var(--teal-d); padding: .08rem .4rem; border-radius: 4px; font-size: .75rem; }
+.town-contact :is(input:not([type=radio]),textarea) { width: 100%; min-width: 0; font: inherit; border: 1px solid #85938f; border-radius: 6px; padding: .7rem; background: #fff; }
+.town-contact textarea { resize: vertical; }
+.town-contact .choices { display: grid; gap: .35rem; }
+.town-contact .choice { display: flex; align-items: flex-start; gap: .65rem; padding: .4rem 0; }
+.town-contact input[type=radio] { accent-color: var(--teal); margin-top: .43rem; flex: none; }
+.town-contact .cform .hp { position: absolute; left: -9999px; width: 1px!important; height: 1px; opacity: 0; }
+.town-contact .cform .is-error,.town-contact .cform-status.ng { border-color: #a22e24; color: #a22e24; }
+.town-contact .cform-status.ok { color: var(--teal-d); }
+.town-contact .cform-note { color: var(--sub); font-size: .87rem; }
+.town-contact .cform-submit { justify-self: start; cursor: pointer; }
+.town-contact .contact-side h2 { margin: 0 0 .6rem; font-size: clamp(21px,2.5vw,30px); }
+.town-contact .contact-side :is(.tips,.flow) { margin-bottom: 1.5rem; }
+.town-contact .contact-side .flow b { display: block; }
+.town-contact .contact-side .info { margin-top: 1rem; }
+.town-contact .contact-side .info dt { margin-top: .55rem; }
+
+.town-works .car-track {
+  display: flex;
+  gap: clamp(16px,2.4vw,32px);
+  padding: 0 max(var(--edge),calc((100% - 1064px)/2)) .75rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(var(--edge),calc((100% - 1064px)/2));
+}
+.town-works .car-slide { flex: 0 0 clamp(280px,44vw,560px); scroll-snap-align: start; margin: 0; }
+.town-works .car-ui { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 1.1rem; margin-top: 1rem; }
+.town-works .car-bar { height: 2px; background: var(--line); position: relative; }
+.town-works .car-bar i { position: absolute; inset: 0 auto 0 0; width: var(--w,14%); background: var(--teal); transform: translateX(calc(var(--x,0) * 1%)); }
+.town-works .car-count { font-family: var(--latin); font-size: .85rem; white-space: nowrap; }
+.town-works .car-btns { display: flex; gap: .45rem; }
+.town-works .car-btn { border: 1px solid var(--teal); border-radius: 50%; background: white; color: var(--teal-d); width: 44px; height: 44px; cursor: pointer; }
+.town-works .car-btn svg { width: 1.25rem; }
+.town-works .car-btn:disabled { opacity: .42; cursor: default; }
+.town-works .car-track.is-drag { cursor: grabbing; scroll-snap-type: none; }
+.town-works .car-track.is-drag a { pointer-events: none; }
+.town-works .client-voice { padding: clamp(14px,3vw,24px); border-inline-start: 3px solid var(--teal); margin-block: 1.5rem 0; }
+.town-works .sys-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; list-style: none; }
+.town-works .sys-grid li { margin: 0; }
+.town-works .sys-shot { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.town-works .sys-shot img { width: 100%; height: auto; }
+.town-works .sys-tag { position: absolute; inset: .45rem auto auto .45rem; color: var(--teal-d); background: #fff; padding: .15rem .5rem; border-radius: 6px; font-size: .8rem; }
+.town-works .sys-copy { display: grid; gap: .25rem; margin-top: .5rem; }
+
+.town-secondary .legal-copy,.town-article { max-width: 46em; overflow-wrap: anywhere; }
+.town-secondary .legal-copy { padding: clamp(20px,5vw,48px) 0 clamp(40px,8vw,80px); border-top: 1px solid var(--line); }
+.town-secondary .legal-copy h2,.town-article h2 { font-size: clamp(21px,3vw,28px); margin-block: 1.5em .55em; }
+.town-secondary .legal-copy :is(p,ol,ul),.town-article :is(p,ol,ul,blockquote) { margin-bottom: 1em; }
+.town-secondary .legal-copy :is(ol,ul),.town-article :is(ol,ul) { padding-inline-start: 1.4em; }
+.town-secondary .legal-copy table,.town-article table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); margin-bottom: 1rem; }
+.town-secondary .legal-copy :is(th,td),.town-article :is(th,td) { text-align: start; vertical-align: top; padding: .55rem; border-bottom: 1px solid var(--line); }
+.town-secondary .legal-copy th,.town-article th { background: var(--gray); width: 32%; }
+.town-secondary .legal-copy a,.town-article a { color: var(--teal-d); text-decoration: underline; }
+.town-article blockquote { border-inline-start: 3px solid var(--teal); padding-inline-start: 1rem; }
+.town-shindan #main .scan-form,.town-shindan #main .result-heading { border-color: var(--teal); border-radius: 12px; }
+.town-shindan #main .result-heading { position: static; background: var(--tl); }
+.town-shindan #main :is(h1,h2) { font-family: "Zen Kaku Gothic New",sans-serif; font-weight: 900; }
+.town-shindan .scan-label { color: var(--teal-d); }
+.town-shindan .scan-faq summary { cursor: pointer; }
+.town-simulator input[type=radio] { accent-color: var(--teal); }
+.town-simulator #sim-result { background: var(--tl); border-color: var(--teal); }
+.town-simulator #sim-form fieldset { min-width: 0; }
+.town-simulator .sim-result :is(a,.btn) { overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .town-secondary :is(.roles,.merits,.sample-grid,.sv-show,.contact-grid) { grid-template-columns: minmax(0,1fr); }
+  .town-secondary .audience ul { columns: 1; }
+  .town-secondary .price-list > div { grid-template-columns: 1fr; }
+  .town-secondary .sv-figure .sv-d { display: none; }
+  .town-secondary .sv-figure .sv-m { display: block; }
+  .town-works .sys-grid { grid-template-columns: 1fr; }
+}
+
+/* The industry picker is specific to the mobile home hero. */
+.town-pick { display: none; }
+@media (max-width: 860px) {
+  .town-home-hero #heroMap,.town-home-hero .facts { display: none; }
+  .town-home-hero .wrap { display: block; }
+  .town-home-hero .lead { margin-bottom: 16px; }
+  .town-pick { display: block; background: var(--gray); border-radius: 18px; padding: 16px 14px; }
+  .town-pick-question { display: flex; gap: 10px; align-items: center; font-size: 16px; }
+  .town-pick-question span { font: 500 11px "IBM Plex Mono",monospace; color: #fff; background: var(--teal); border-radius: 99px; padding: 2px 9px; }
+  .town-pick-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+  .town-pick-choice { min-height: 44px; border: 1.5px solid #d6dedc; background: #fff; border-radius: 99px; padding: 6px 4px; font: 700 14px "Zen Kaku Gothic New",sans-serif; color: var(--ink); cursor: pointer; transition: background .2s,color .2s,border-color .2s; }
+  .town-pick-choice[aria-pressed=true] { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .town-pick-result { margin-top: 14px; }
+  .town-pick-result h3 { font-weight: 900; font-size: 18px; line-height: 1.5; }
+  #pickKind { color: var(--teal); }
+  .town-pick-preview { display: grid; grid-template-columns: minmax(0,46fr) minmax(0,54fr); gap: 14px; margin-top: 12px; align-items: center; }
+  .town-pick-phone { display: block; height: 280px; border: 5px solid var(--ink); border-radius: 20px; overflow: hidden; background: #fff; position: relative; touch-action: pan-y; --travel: 0px; }
+  .town-pick-phone img { width: 100%; height: auto; max-width: none; }
+  .town-pick-phone img.is-entering { animation: picker-fade .2s ease-out both, picker-scroll 9s ease-in-out .5s infinite alternate; }
+  .town-pick-phone:focus-visible img,.town-pick-phone:hover img { animation-play-state: paused; }
+  .town-pick-points { display: grid; gap: 10px; font-size: 13px; color: var(--sub); }
+  .town-pick-points b { display: block; color: var(--ink); font-size: 15px; }
+  .town-pick-caption { margin-top: 8px; font-size: 11px; line-height: 1.6; color: var(--sub); }
+  .town-pick-caption p + p { color: var(--teal-d); font-weight: 700; }
+  .town-home-hero .btns { margin-top: 18px; }
+  @keyframes picker-fade { from { opacity: .4; } }
+  @keyframes picker-scroll { to { transform: translateY(var(--travel)); } }
+}
+.town-secondary .crumb + .eb { margin-top: 1.5rem; }
+.town-secondary .page-head .eb { margin-bottom: .4rem; }
+.town-secondary .sample a:focus-visible,.town-works .car-link:focus-visible { display: block; }
+.town-shindan #main #result { font-family: "Zen Kaku Gothic New",sans-serif; }
+.town-shindan #main #score-value { color: var(--teal-d); }
+.town-shindan #main .scan-faq.faq { margin-top: 0; border-top: 2px solid var(--ink); }
+.town-shindan #main .scan-faq.faq details { padding: 0; }
+.town-shindan #main .scan-faq.faq summary { padding: .85rem 2rem .85rem 0; }
+.town-secondary .closing-grid a { margin-top: .2rem; }
+@media (max-width: 760px) {
+  .town-secondary .sv-show-text h2 { font-size: clamp(22px,6.35vw,28px); }
+  .town-secondary .section h2 .ph { display: inline-block; }
+}
+
+.town-works #main .works-heading h2 { font-weight: 900; }
+.town-works #main .device-pc { border-radius: 12px; }
+
+/* about：名前の由来（トップのお悩みカード .w と名前が重なるため上書き） */
+.statement{padding:clamp(56px,8vw,96px) 0;background:#fff}
+.statement-text{font:900 clamp(22px,3vw,34px)/1.8 "Zen Kaku Gothic New";max-width:22em;color:var(--ink)}
+.statement-text .w{display:inline;padding:0;border:0;gap:0;background:none;position:static;transition:none}
+.statement-text .w:hover{background:none}
+.statement-by{margin-top:18px;font-size:14px;color:var(--sub)}
+.merits{list-style:none;padding-left:0}
+
+/* works：建築・設備の制作サンプルのリンクを、トップの「業種から探す」と同じ丸いボタンに */
+.town-works [aria-labelledby="construction-title"] ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
+.town-works [aria-labelledby="construction-title"] li{margin:0;padding:0}
+.town-works [aria-labelledby="construction-title"] li a{display:inline-block;font-size:14px;font-weight:700;padding:8px 16px;border-radius:99px;background:#fff;border:1px solid #d6dedc;color:var(--ink);text-decoration:none;transition:border-color .2s,color .2s}
+.town-works [aria-labelledby="construction-title"] li a:hover{border-color:var(--teal);color:var(--teal)}

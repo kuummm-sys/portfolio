@@ -23,41 +23,33 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://arpeda.jp/"}, {"@type": "ListItem", "position": 2, "name": "サンプル", "item": "https://arpeda.jp/works/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Shippori+Mincho+B1:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/css/arpeggio.css?v=20261127a">
-<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/town.css?v=20261129e">
+<script src="/assets/js/town.js?v=20261129b" defer></script>
+
 <style>
 .client-voice{margin-top:48px}.client-voice h3{font-family:var(--jp-serif);font-size:clamp(19px,2vw,24px);font-weight:500;margin-bottom:16px}.client-voice figure{margin:0;max-width:44em;padding:24px 28px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2)}.client-voice blockquote{margin:0;line-height:2}.client-voice figcaption{margin-top:12px;color:var(--graphite);font-size:14px}.works-heading{display:block;margin-bottom:32px}.works-heading h2{font-family:var(--jp-serif);font-size:clamp(25px,3.3vw,42px);font-weight:500;line-height:1.5;margin-bottom:16px}.works-heading p{color:var(--graphite);max-width:48em}.works-carousel{padding-top:32px}.works-carousel .car-slide{flex-basis:clamp(280px,44vw,560px);opacity:1}.works-carousel .car-meta{display:flex;flex-direction:column;gap:8px;margin-top:28px}.works-carousel .car-open{align-self:flex-start;margin-top:8px}.device-pair,.device-single{position:relative;aspect-ratio:1 / .9025;padding:0}.device-pc{width:95%}.device-single{display:flex;justify-content:center;align-items:center}.device-single .device-sp{position:relative;right:auto;bottom:auto;width:38%;max-width:100%}.device-pc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper-2)}.browser-bar{height:20px;display:flex;gap:5px;align-items:center;padding:0 10px;background:#ebe9e5}.browser-bar i{width:6px;height:6px;border-radius:50%;background:var(--line)}.device-pc picture{display:block;aspect-ratio:4/3;overflow:hidden}.device-pc img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.device-sp{position:absolute;width:29%;right:0;bottom:0;border:5px solid #242424;border-radius:24px;overflow:hidden;background:#242424;box-shadow:0 12px 24px #0003}.device-sp picture{display:block;aspect-ratio:390/844;overflow:hidden}.device-sp img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}.works-carousel .car-track:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}@media(max-width:760px){.works-carousel .car-slide{flex-basis:84vw}.works-carousel .car-btns{display:flex}.works-carousel .car-ui{grid-template-columns:1fr auto auto;gap:16px}.works-carousel .car-btn{width:40px;height:40px}.device-sp{border-width:4px;border-radius:20px}.works-heading{margin-bottom:24px}}
 
 </style></head>
-<body>
-<a class="skip" href="#main">本文へ移動</a>
+<body class="town-secondary town-works">
+<a class="skip-town" href="#main">本文へ移動</a>
 
-<header class="site-header">
-  <div class="wrap">
-    <a href="/" class="brand" aria-label="Arpeda ホーム">
-      <svg class="brand-mark" viewBox="4 4 100 92" aria-hidden="true"><path class="p1" d="M49 12 L10 90 L31 90 Z" fill="currentColor"/><path class="p2" d="M53 12 L96 90 L74 90 Z" fill="#2b59d1"/><rect class="p3" x="30" y="60" width="42" height="11" fill="currentColor"/></svg>
-      <span class="brand-word">Arpeda</span>
-    </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><i></i><span>メニュー</span></button>
-    <nav class="nav" id="site-nav" aria-label="メインメニュー">
-      <a href="/services/">サービス</a>
-      <a href="/#price">料金</a>
-      <a href="/works/">実績</a>
-      <a href="/contact/" class="btn btn-primary">相談する</a>
-    </nav>
-  </div>
-</header>
+<header><div class="wrap">
+  <a class="logo" href="/" aria-label="Arpeda ホーム"><i aria-hidden="true"></i>Arpeda</a>
+  <nav aria-label="メインメニュー"><a href="/services/">サービス</a><a href="/#price">料金</a><a href="/works/">実績</a><a class="c" href="/contact/">相談する</a></nav>
+</div></header>
 
 <main id="main">
 <section class="page-head">
   <div class="wrap">
     <nav class="crumb" aria-label="現在地"><a href="/">トップ</a><span aria-hidden="true">/</span><span>サンプル</span></nav>
-    <h1 class="page-title"><span class="staff" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>サンプル</h1>
-    <p class="page-lead">Arpeda が制作したお客さまのサイト、自社で運営しているサイト、制作の見本です。左右にスワイプして、気になるものを開いてみてください。予約の受付や欠席連絡など、動く仕組みもその場で試せます。</p>
+    <p class="eb rv" aria-hidden="true">WORKS</p>
+    <h1 class="page-title rv">サンプル</h1>
+    <p class="page-lead rv">Arpeda が制作したお客さまのサイト、自社で運営しているサイト、制作の見本です。左右にスワイプして、気になるものを開いてみてください。予約の受付や欠席連絡など、動く仕組みもその場で試せます。</p>
   </div>
 </section>
-<section class="section works-carousel" id="client-sites"><div class="wrap works-heading"><h2 id="client-sites-title">お客さまのサイト</h2><p>Arpeda が制作し、公開しているお客さまのサイトです。日程や料金などは、お客さまがご自身で更新できます。</p></div><div class="car" role="region" aria-roledescription="カルーセル" aria-labelledby="client-sites-title">
+<section class="section works-carousel" id="client-sites"><div class="wrap works-heading rv"><h2 id="client-sites-title">お客さまのサイト</h2><p>Arpeda が制作し、公開しているお客さまのサイトです。日程や料金などは、お客さまがご自身で更新できます。</p></div><div class="car" role="region" aria-roledescription="カルーセル" aria-labelledby="client-sites-title">
 <ul class="car-track" tabindex="0" aria-label="お客さまのサイト。左右の矢印キーで送れます">
 <li class="car-slide" aria-roledescription="スライド" aria-label="1 / 2：習字教室（新宿御苑前） あかり習字教室"><a class="car-link" href="https://akarishuji.com/" target="_blank" rel="noopener"><div class="device-pair"><div class="device-pc"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><picture><source type="image/webp" srcset="/assets/img/works/pc/client-akari-640.webp 640w, /assets/img/works/pc/client-akari-1280.webp 1280w" sizes="(max-width:760px) 84vw, 560px"><img src="/assets/img/works/pc/client-akari-640.jpg" srcset="/assets/img/works/pc/client-akari-640.jpg 640w, /assets/img/works/pc/client-akari-1280.jpg 1280w" sizes="(max-width:760px) 84vw, 560px" width="1280" height="960" alt="あかり習字教室のPC画面" loading="eager" decoding="async" draggable="false"></picture></div><div class="device-sp"><picture><source type="image/webp" srcset="/assets/img/works/sp/client-akari-390.webp 390w, /assets/img/works/sp/client-akari-780.webp 780w" sizes="(max-width:760px) 25vw, 168px"><img src="/assets/img/works/sp/client-akari-390.jpg" srcset="/assets/img/works/sp/client-akari-390.jpg 390w, /assets/img/works/sp/client-akari-780.jpg 780w" sizes="(max-width:760px) 25vw, 168px" width="780" height="1688" alt="あかり習字教室のスマホ画面" loading="eager" decoding="async" draggable="false"></picture></div></div>
 <div class="car-meta"><span class="car-cat">習字教室（新宿御苑前）</span><h3>あかり習字教室</h3><p>教室ごとの日程と料金を見せ、体験レッスンの申し込みまでスマホで進めるサイト。日程・お休みの日・料金は、先生が更新できます。</p><span class="car-open">サイトを開く</span></div></a></li>
@@ -70,26 +62,26 @@
 
 <section class="section systems" id="systems">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head rv">
       <h2>動く仕組みの見本</h2>
       <p>ホームページに組み込める、予約・連絡・事務作業の仕組みです。架空の教室とお店で、その場で操作して試せます。</p>
     </div>
     <ul class="sys-grid">
-      <li class="reveal" style="--i:0"><a class="sys-card" href="/works/intake-demo/"><div class="sys-shot"><span class="sys-tag">その場で試せます</span><picture><source type="image/webp" srcset="/assets/img/works/sys-intake-480.webp 480w, /assets/img/works/sys-intake-800.webp 800w, /assets/img/works/sys-intake-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 400px"><img src="/assets/img/works/sys-intake-800.jpg" srcset="/assets/img/works/sys-intake-480.jpg 480w, /assets/img/works/sys-intake-800.jpg 800w, /assets/img/works/sys-intake-1200.jpg 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 400px" width="800" height="600" alt="担当者の受付画面。通知メールと対応状況の一覧" loading="lazy" decoding="async"></picture></div><span class="car-cat">教室・お店の受付</span><h3>予約・問い合わせの受付</h3><p>申し込みから返信、前日のお知らせ、申込者のキャンセル、写真付きの相談まで。</p><span class="car-open">受付を試す</span></a></li>
-      <li class="reveal" style="--i:1"><a class="sys-card" href="/works/furikae-demo/"><div class="sys-shot"><span class="sys-tag">その場で試せます</span><picture><source type="image/webp" srcset="/assets/img/works/sys-furikae-480.webp 480w, /assets/img/works/sys-furikae-800.webp 800w, /assets/img/works/sys-furikae-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 400px"><img src="/assets/img/works/sys-furikae-800.jpg" srcset="/assets/img/works/sys-furikae-480.jpg 480w, /assets/img/works/sys-furikae-800.jpg 800w, /assets/img/works/sys-furikae-1200.jpg 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 400px" width="800" height="600" alt="先生の画面。週ごとの出席表と空き席" loading="lazy" decoding="async"></picture></div><span class="car-cat">教室の欠席連絡</span><h3>欠席連絡と振替</h3><p>保護者は「休む」を押すだけ。空いているレッスンがメールで届き、出席表も書き換わります。</p><span class="car-open">振替を試す</span></a></li>
-      <li class="reveal" style="--i:2"><a class="sys-card" href="/services/ai/1gyomu/"><div class="sys-shot"><span class="sys-tag">流れを見られます</span><picture><source type="image/webp" srcset="/assets/img/works/sys-1gyomu-480.webp 480w, /assets/img/works/sys-1gyomu-800.webp 800w, /assets/img/works/sys-1gyomu-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 400px"><img src="/assets/img/works/sys-1gyomu-800.jpg" srcset="/assets/img/works/sys-1gyomu-480.jpg 480w, /assets/img/works/sys-1gyomu-800.jpg 800w, /assets/img/works/sys-1gyomu-1200.jpg 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 400px" width="800" height="600" alt="ばらばらの作業、AIが下書き、人が確認、完成の4段階の図" loading="lazy" decoding="async"></picture></div><span class="car-cat">事務作業</span><h3>1業務のAI化</h3><p>店舗ごとにばらばらの売上ファイルを1つの表にそろえるなど、AIで下書きして人が確かめる流れ。</p><span class="car-open">流れを見る</span></a></li>
+      <li class="rv" style="--i:0"><a class="sys-card" href="/works/intake-demo/"><div class="sys-shot"><span class="sys-tag">その場で試せます</span><picture><source type="image/webp" srcset="/assets/img/works/sys-intake-480.webp 480w, /assets/img/works/sys-intake-800.webp 800w, /assets/img/works/sys-intake-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 400px"><img src="/assets/img/works/sys-intake-800.jpg" srcset="/assets/img/works/sys-intake-480.jpg 480w, /assets/img/works/sys-intake-800.jpg 800w, /assets/img/works/sys-intake-1200.jpg 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 400px" width="800" height="600" alt="担当者の受付画面。通知メールと対応状況の一覧" loading="lazy" decoding="async"></picture></div><span class="car-cat">教室・お店の受付</span><h3>予約・問い合わせの受付</h3><p>申し込みから返信、前日のお知らせ、申込者のキャンセル、写真付きの相談まで。</p><span class="car-open">受付を試す</span></a></li>
+      <li class="rv" style="--i:1"><a class="sys-card" href="/works/furikae-demo/"><div class="sys-shot"><span class="sys-tag">その場で試せます</span><picture><source type="image/webp" srcset="/assets/img/works/sys-furikae-480.webp 480w, /assets/img/works/sys-furikae-800.webp 800w, /assets/img/works/sys-furikae-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 400px"><img src="/assets/img/works/sys-furikae-800.jpg" srcset="/assets/img/works/sys-furikae-480.jpg 480w, /assets/img/works/sys-furikae-800.jpg 800w, /assets/img/works/sys-furikae-1200.jpg 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 400px" width="800" height="600" alt="先生の画面。週ごとの出席表と空き席" loading="lazy" decoding="async"></picture></div><span class="car-cat">教室の欠席連絡</span><h3>欠席連絡と振替</h3><p>保護者は「休む」を押すだけ。空いているレッスンがメールで届き、出席表も書き換わります。</p><span class="car-open">振替を試す</span></a></li>
+      <li class="rv" style="--i:2"><a class="sys-card" href="/services/ai/1gyomu/"><div class="sys-shot"><span class="sys-tag">流れを見られます</span><picture><source type="image/webp" srcset="/assets/img/works/sys-1gyomu-480.webp 480w, /assets/img/works/sys-1gyomu-800.webp 800w, /assets/img/works/sys-1gyomu-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 400px"><img src="/assets/img/works/sys-1gyomu-800.jpg" srcset="/assets/img/works/sys-1gyomu-480.jpg 480w, /assets/img/works/sys-1gyomu-800.jpg 800w, /assets/img/works/sys-1gyomu-1200.jpg 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 400px" width="800" height="600" alt="ばらばらの作業、AIが下書き、人が確認、完成の4段階の図" loading="lazy" decoding="async"></picture></div><span class="car-cat">事務作業</span><h3>1業務のAI化</h3><p>店舗ごとにばらばらの売上ファイルを1つの表にそろえるなど、AIで下書きして人が確かめる流れ。</p><span class="car-open">流れを見る</span></a></li>
     </ul>
   </div>
 </section>
 
-<section class="section works-carousel" id="self-sites"><div class="wrap works-heading"><h2 id="self-sites-title">自社で運営しているサイト</h2><p>Arpeda が作り、いまも更新を続けています。</p></div><div class="car" role="region" aria-roledescription="カルーセル" aria-labelledby="self-sites-title">
+<section class="section works-carousel" id="self-sites"><div class="wrap works-heading rv"><h2 id="self-sites-title">自社で運営しているサイト</h2><p>Arpeda が作り、いまも更新を続けています。</p></div><div class="car" role="region" aria-roledescription="カルーセル" aria-labelledby="self-sites-title">
 <ul class="car-track" tabindex="0" aria-label="自社で運営しているサイト。左右の矢印キーで送れます">
 <li class="car-slide" aria-roledescription="スライド" aria-label="1 / 1：ホームページ＋集客ページ ノイトル（録音の雑音処理）"><a class="car-link" href="https://noitoru.com/" target="_blank" rel="noopener"><div class="device-pair"><div class="device-pc"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><picture><source type="image/webp" srcset="/assets/img/works/pc/self-noitoru-640.webp 640w, /assets/img/works/pc/self-noitoru-1280.webp 1280w" sizes="(max-width:760px) 84vw, 560px"><img src="/assets/img/works/pc/self-noitoru-640.jpg" srcset="/assets/img/works/pc/self-noitoru-640.jpg 640w, /assets/img/works/pc/self-noitoru-1280.jpg 1280w" sizes="(max-width:760px) 84vw, 560px" width="1280" height="960" alt="ノイトル（録音の雑音処理）のPC画面" loading="eager" decoding="async" draggable="false"></picture></div><div class="device-sp"><picture><source type="image/webp" srcset="/assets/img/works/sp/self-noitoru-390.webp 390w, /assets/img/works/sp/self-noitoru-780.webp 780w" sizes="(max-width:760px) 25vw, 168px"><img src="/assets/img/works/sp/self-noitoru-390.jpg" srcset="/assets/img/works/sp/self-noitoru-390.jpg 390w, /assets/img/works/sp/self-noitoru-780.jpg 780w" sizes="(max-width:760px) 25vw, 168px" width="780" height="1688" alt="ノイトル（録音の雑音処理）のスマホ画面" loading="eager" decoding="async" draggable="false"></picture></div></div>
 <div class="car-meta"><span class="car-cat">ホームページ＋集客ページ</span><h3>ノイトル（録音の雑音処理）</h3><p>料金の目安がその場で計算でき、お問い合わせまでつながるサイト。悩み別の案内ページ11本と、録音のコツの記事も載せています。</p><span class="car-open">サイトを開く</span></div></a></li>
 </ul>
 </div></section>
 
-<section class="section works-carousel" id="sample-sites"><div class="wrap works-heading"><h2 id="sample-sites-title">制作の見本</h2><p>すべて架空のお店・会社です。</p></div><div class="car" role="region" aria-roledescription="カルーセル" aria-labelledby="sample-sites-title">
+<section class="section works-carousel" id="sample-sites"><div class="wrap works-heading rv"><h2 id="sample-sites-title">制作の見本</h2><p>すべて架空のお店・会社です。</p></div><div class="car" role="region" aria-roledescription="カルーセル" aria-labelledby="sample-sites-title">
 <ul class="car-track" tabindex="0" aria-label="制作の見本。左右の矢印キーで送れます">
 <li class="car-slide" aria-roledescription="スライド" aria-label="1 / 23：行政書士事務所（WordPress） WordPress のホームページ"><a class="car-link" href="/works/21-gyosei-wordpress/"><div class="device-pair"><div class="device-pc"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><picture><source type="image/webp" srcset="/assets/img/works/pc/21-gyosei-wordpress-640.webp 640w, /assets/img/works/pc/21-gyosei-wordpress-1280.webp 1280w" sizes="(max-width:760px) 84vw, 560px"><img src="/assets/img/works/pc/21-gyosei-wordpress-640.jpg" srcset="/assets/img/works/pc/21-gyosei-wordpress-640.jpg 640w, /assets/img/works/pc/21-gyosei-wordpress-1280.jpg 1280w" sizes="(max-width:760px) 84vw, 560px" width="1280" height="960" alt="WordPress のホームページのPC画面" loading="lazy" decoding="async" draggable="false"></picture></div><div class="device-sp"><picture><source type="image/webp" srcset="/assets/img/works/sp/21-gyosei-wordpress-390.webp 390w, /assets/img/works/sp/21-gyosei-wordpress-780.webp 780w" sizes="(max-width:760px) 25vw, 168px"><img src="/assets/img/works/sp/21-gyosei-wordpress-390.jpg" srcset="/assets/img/works/sp/21-gyosei-wordpress-390.jpg 390w, /assets/img/works/sp/21-gyosei-wordpress-780.jpg 780w" sizes="(max-width:760px) 25vw, 168px" width="780" height="1688" alt="WordPress のホームページのスマホ画面" loading="lazy" decoding="async" draggable="false"></picture></div></div>
 <div class="car-meta"><span class="car-cat">行政書士事務所（WordPress）</span><h3>WordPress のホームページ</h3><p>業務と料金を先に見せ、無料相談につなげる士業のサイト。更新の手順書つき</p><span class="car-open">このサンプルを開く</span></div></a></li>
@@ -162,45 +154,23 @@
 
 
 
+<section class="section" aria-labelledby="construction-title"><div class="wrap"><h2 id="construction-title">建築・設備の制作サンプル</h2><ul><li><a href="/works/22-reform-tosou/">リフォーム・外壁塗装</a></li><li><a href="/works/23-setsubi/">水道・電気設備</a></li><li><a href="/works/24-koumuten/">注文住宅の工務店</a></li><li><a href="/works/25-kensetsu/">建設会社</a></li></ul></div></section>
 <section class="closing" id="closing">
-  <div class="wrap closing-grid">
+  <div class="wrap closing-grid rv">
     <div>
     <h2>まずは、お気軽に<br>ご相談ください。</h2>
     <p>お見積り・ご相談は無料です。「こんなことできますか？」だけでも歓迎します。通常その日のうちにご返信します。</p>
     <a href="/contact/" class="btn btn-primary">お問い合わせフォームへ</a>
     </div>
-    <figure class="closing-fig"><picture><source type="image/webp" srcset="/assets/img/contact-800.webp 800w, /assets/img/contact-1200.webp 1200w" sizes="(max-width:900px) 92vw, 44vw"><img src="/assets/img/contact-800.jpg" srcset="/assets/img/contact-800.jpg 800w, /assets/img/contact-1200.jpg 1200w" sizes="(max-width:900px) 92vw, 44vw" width="1200" height="675" alt="青い紐で結ばれた1通の封筒" loading="lazy" decoding="async"></picture></figure>
+
   </div>
 </section>
-<section class="section" aria-labelledby="construction-title"><div class="wrap"><h2 id="construction-title">建築・設備の制作サンプル</h2><ul><li><a href="/works/22-reform-tosou/">リフォーム・外壁塗装</a></li><li><a href="/works/23-setsubi/">水道・電気設備</a></li><li><a href="/works/24-koumuten/">注文住宅の工務店</a></li><li><a href="/works/25-kensetsu/">建設会社</a></li></ul></div></section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="fin" aria-hidden="true"></div>
-    <div class="foot">
-      <div>
-        <a href="/" class="brand" aria-label="Arpeda ホーム"><svg class="brand-mark" viewBox="4 4 100 92" aria-hidden="true"><path d="M49 12 L10 90 L31 90 Z" fill="currentColor"/><path d="M53 12 L96 90 L74 90 Z" fill="#2b59d1"/><rect x="30" y="60" width="42" height="11" fill="currentColor"/></svg><span class="brand-word">Arpeda</span></a>
-        <p class="foot-desc">一音ずつ、組み上げる。<br>LP・ホームページ・ライティング。</p>
-      </div>
-      <div>
-        <nav class="foot-nav" aria-label="フッターメニュー">
-          <a href="/services/">サービス</a><a href="/works/">サンプル</a><a href="/blog/">ブログ</a><a href="/about/">Arpedaについて</a><a href="/contact/">お問い合わせ</a>
-          <a href="/privacy/">プライバシーポリシー</a><a href="/tokushoho/">特定商取引法に基づく表記</a>
-        </nav>
-        <nav class="foot-nav foot-ind" aria-label="業種別のホームページ制作"><span>業種別のホームページ制作</span><a href="/lp/seitai/">整体院・もみほぐし</a><a href="/lp/nail-eyelash/">ネイル・まつげサロン</a><a href="/lp/yoga-pilates/">ヨガ・ピラティス</a><a href="/lp/hair-salon/">美容室</a><a href="/lp/esthe/">エステサロン</a><a href="/lp/pet-grooming/">トリミング・ペット</a><a href="/lp/kojin-kyoshitsu/">個人教室</a><a href="/lp/shokunin/">電気工事・水道・板金</a></nav>
-        <dl>
-          <dt>屋号</dt><dd>Arpeda（アルペダ）</dd>
-          <dt>事業者</dt><dd>久米 優佑</dd>
-          <dt>連絡先</dt><dd><span class="mailslot" data-u="hello" data-d="arpeda.jp">hello&#8203;(at)&#8203;arpeda.jp</span></dd>
-        </dl>
-      </div>
-    </div>
-    <div class="foot-bottom"><span>&copy; <span id="y">2026</span> Arpeda</span><span>Web制作 / AI活用支援</span></div>
-  </div>
-</footer>
+<footer><div class="wrap"><span>© Arpeda（アルペダ）</span><nav aria-label="フッターメニュー"><a href="/services/">サービス</a><a href="/works/">実績</a><a href="/blog/">ブログ</a><a href="/about/">Arpeda について</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/tokushoho/">特定商取引法に基づく表記</a></nav></div></footer>
+<div class="bar-cta" id="barCta"><span>お見積り・ご相談は無料です</span><a class="btn p" href="/contact/">相談する</a></div>
 
-<a href="/contact/" class="dock" aria-hidden="true" tabindex="-1"><span>お見積り・ご相談は無料です</span><b>相談する</b></a>
-<script src="/assets/js/arpeggio.js?v=20261020a" defer></script>
+
+<script src="/assets/js/arpeggio.js?v=20261129c" defer></script>
 </body>
 </html>
