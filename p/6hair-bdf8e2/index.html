@@ -1,0 +1,143 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>6hair（イメージ）</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;500;700&family=Murecho:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--isu:#2f5a45;--totan:#c9ced1;--conc:#e7e7e4;--sumi:#1d2321;--brass:#b08d57;--sub:#5e6663;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#d6d7d4}
+body{max-width:430px;margin:0 auto;background:var(--conc);color:var(--sumi);font-family:'Murecho',sans-serif;font-weight:400;font-size:14.5px;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+h1,h2,h3,p{word-break:auto-phrase}
+/* 1画面目：6 を描いてから、写真で満たす */
+.hero{position:relative;height:790px;overflow:hidden}
+.top{position:absolute;top:52px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;z-index:2;animation:fade .8s .2s var(--ease) both}
+.top .logo{font-family:'Jost';font-weight:700;font-size:21px;letter-spacing:.02em}
+.top .logo small{font-family:'Murecho';font-weight:600;font-size:11px;color:var(--sub);margin-left:6px}
+.top a{font-size:12.5px;font-weight:600;border:1.5px solid var(--sumi);border-radius:99px;padding:4px 14px}
+.six{position:absolute;left:-30px;top:60px;width:420px;height:560px}
+.six text{font-family:'Jost';font-weight:700;font-size:600px}
+.six .ol{fill:none;stroke:var(--isu);stroke-width:3;stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 2.2s .3s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.six .ph{opacity:0;animation:fill 1.4s 1.9s var(--ease) forwards}
+.six .ph image{animation:drift 16s 2s ease-in-out infinite alternate}
+@keyframes fill{to{opacity:1}}
+@keyframes drift{to{transform:translate(-20px,-14px) scale(1.04)}}
+.six .sh{fill:var(--isu);opacity:0;animation:fill .8s 2.6s forwards}
+.side{position:absolute;right:22px;top:150px;writing-mode:vertical-rl;font-weight:600;font-size:12px;letter-spacing:.32em;color:var(--sub);animation:fade 1s 2.4s var(--ease) both}
+.copy{position:absolute;left:22px;right:22px;bottom:30px;z-index:2}
+.copy h1{font-weight:800;font-size:30px;line-height:1.5}
+.copy h1 span{display:inline-block;animation:fade .9s var(--ease) both}
+.copy h1 span:nth-of-type(1){animation-delay:2.5s}.copy h1 span:nth-of-type(2){animation-delay:2.65s}
+.copy p{color:var(--sub);font-size:13.5px;margin:6px 0 18px;animation:fade .9s 2.8s var(--ease) both}
+.copy .btn{animation:fade .9s 3s var(--ease) both}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.btn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:2px;background:var(--isu);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.btn.ln{background:transparent;color:var(--sumi);border:1.5px solid var(--sumi)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+/* 2画面目：はさみで切るように開く */
+.concept{background:#fff;padding:56px 22px 40px}
+.concept .q{font-weight:800;font-size:23px;line-height:1.65}
+.concept .q .n{font-family:'Jost';font-weight:500;color:var(--isu);display:inline-block;transition:transform 1.2s var(--ease)}
+.concept .q.in .n{transform:rotate(360deg)}
+.concept>p{color:var(--sub);margin:14px 0 24px;font-size:14px}
+.pair{display:grid;grid-template-columns:1.1fr 1fr;gap:8px;height:270px}
+.pair div{overflow:hidden;border-radius:2px;clip-path:polygon(0 0,0 0,0 0);transition:clip-path 1.2s var(--ease)}
+.pair div.in{clip-path:polygon(0 0,200% 0,0 200%)}
+.pair div:last-child{margin-top:40px;transition-delay:.25s}
+.cut{margin-top:26px;padding:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;position:relative}
+.cut::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--sumi);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease)}
+.cut.in::before{transform:none}
+.cut b{font-family:'Jost';font-weight:300;font-size:56px;line-height:1;color:var(--isu)}
+.cut p{font-size:13.5px;line-height:1.75}
+/* 3画面目：料金の計算 */
+.price{padding:46px 22px 30px}
+.price h2{font-weight:800;font-size:21px}
+.price .lead{font-size:12.5px;color:var(--sub);margin:2px 0 14px}
+.cat{display:grid;grid-template-columns:86px 1fr;gap:8px;padding:12px 0;position:relative}
+.cat::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#cfd1cf;transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease)}
+.cat.in::after{transform:none}
+.cat:first-of-type{border-top:2px solid var(--sumi)}
+.cat .nm{font-family:'Jost';font-weight:500;font-size:20px;line-height:1.3;color:var(--isu)}
+.cat .nm small{display:block;font-family:'Murecho';font-size:11px;color:var(--sub);font-weight:600}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;font-size:13.5px;line-height:1.5;padding:5px 6px;border-radius:2px;text-align:left;transition:background .25s}
+.it span:last-child{font-family:'Jost';font-weight:500;font-size:15px;white-space:nowrap}
+.it .ck{width:16px;height:16px;border:1.5px solid #9aa3a0;border-radius:50%;flex:none;margin-right:8px;position:relative;transition:.25s}
+.it .lb{flex:1;display:flex;align-items:center}
+.it.on{background:rgba(47,90,69,.1)}
+.it.on .ck{background:var(--isu);border-color:var(--isu)}
+.it.on .ck::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.total{position:sticky;bottom:12px;margin-top:16px;background:var(--sumi);color:#fff;border-radius:2px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:3;transform:translateY(0);transition:transform .3s}
+.total small{font-size:11.5px;color:var(--totan);display:block}
+.total b{font-family:'Jost';font-weight:500;font-size:26px;letter-spacing:.02em}
+.total.bump{transform:scale(1.03)}
+.pay{font-size:12px;color:var(--sub);margin-top:12px}
+.info{background:var(--sumi);color:#e9ecea;padding:38px 22px 34px}
+.info dl{display:grid;grid-template-columns:76px 1fr;row-gap:10px;font-size:13.5px}
+.info dt{color:var(--totan);font-weight:600}
+.info .btns{display:grid;gap:10px;margin-top:22px}
+.info .btn.ln{color:#fff;border-color:#fff}
+footer{background:var(--sumi);color:#9aa3a0;text-align:center;padding:0 0 30px;font-family:'Jost';font-weight:500;letter-spacing:.1em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.six .ol{stroke-dashoffset:0}.six .ph,.six .sh{opacity:1}.rv,.top,.side,.copy *{opacity:1!important;transform:none!important}.pair div{clip-path:none!important}}
+</style></head><body>
+<section class="hero">
+  <div class="top"><span class="logo">6hair<small>ロクヘアー</small></span><a>Web予約</a></div>
+  <svg class="six" viewBox="0 0 420 560" aria-hidden="true">
+    <defs><clipPath id="c6"><text x="-6" y="520">6</text></clipPath></defs>
+    <text class="sh" x="4" y="528">6</text>
+    <g class="ph" clip-path="url(#c6)"><image href="hero.jpg" x="-40" y="0" width="520" height="600" preserveAspectRatio="xMidYMid slice"/></g>
+    <text class="ol" x="-6" y="520">6</text>
+  </svg>
+  <div class="side">静岡・用宗</div>
+  <div class="copy">
+    <h1><span>ホンワカした、</span><br><span>用宗のヘアサロン。</span></h1>
+    <p>東海道線沿線の、白い建物と青い扉のお店です。</p>
+    <a class="btn">Web で予約する</a>
+  </div>
+</section>
+
+<section class="concept" id="s2">
+  <p class="q rv">「<span class="n">6</span>」に、決まった意味は持たせていません。</p>
+  <p class="rv">みなさんが思いつく数字の意味やイメージを、このサロンから創り出していただけたら。共感することを、コンセプトにしています。</p>
+  <div class="pair"><div class="io"><img src="p1.jpg" alt=""></div><div class="io"><img src="p2.jpg" alt=""></div></div>
+  <div class="cut io"><b>cut</b><p>6hair では、カットにいちばんのこだわりと想いを込めています。</p></div>
+</section>
+
+<section class="price" id="s3">
+  <h2 class="rv">料金</h2>
+  <p class="lead rv">メニューを押すと、合計が出ます。</p>
+  <div class="cat io"><div class="nm">cut<small>カット</small></div><div>
+    <button class="it on" data-p="6050"><span class="lb"><i class="ck"></i>一般</span><span>6,050</span></button><button class="it" data-p="5550"><span class="lb"><i class="ck"></i>高校生以上の学生</span><span>5,550</span></button><button class="it" data-p="4400"><span class="lb"><i class="ck"></i>中学生</span><span>4,400</span></button><button class="it" data-p="3300"><span class="lb"><i class="ck"></i>小学生以下</span><span>3,300</span></button></div></div>
+  <div class="cat io"><div class="nm">color<small>カラー</small></div><div>
+    <button class="it" data-p="6600"><span class="lb"><i class="ck"></i>レギュラー（リタッチ）</span><span>6,600</span></button><button class="it" data-p="7700"><span class="lb"><i class="ck"></i>スチームカラー</span><span>7,700</span></button><button class="it" data-p="13200"><span class="lb"><i class="ck"></i>デザインカラー</span><span>13,200</span></button></div></div>
+  <div class="cat io"><div class="nm">perm<small>パーマ</small></div><div>
+    <button class="it" data-p="8800"><span class="lb"><i class="ck"></i>レギュラー</span><span>8,800</span></button><button class="it" data-p="16500"><span class="lb"><i class="ck"></i>デザインパーマ</span><span>16,500</span></button><button class="it" data-p="24200"><span class="lb"><i class="ck"></i>縮毛矯正</span><span>24,200</span></button></div></div>
+  <div class="total" id="total"><div><small>選んだメニューの合計</small><span id="sel">カット（一般）</span></div><b id="sum">6,050</b></div>
+  <p class="pay">VISA・Mastercard・JCB・PayPay が使えます。</p>
+</section>
+
+<section class="info">
+  <dl class="rv">
+    <dt>営業時間</dt><dd>9:00〜18:00<br>最終受付 カット17:00・カラーとパーマ16:00</dd>
+    <dt>定休日</dt><dd>月曜・火曜</dd>
+    <dt>住所</dt><dd>静岡県静岡市駿河区用宗1-2-1</dd>
+    <dt>ご予約</dt><dd>Web・電話・メール・Instagram の DM</dd>
+  </dl>
+  <div class="btns rv"><a class="btn">Web で予約する</a><a class="btn ln">電話をかける</a></div>
+</section>
+<footer>6hair</footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2});
+document.querySelectorAll('.rv,.io').forEach(el=>io.observe(el));
+// 料金の計算（カテゴリごとに1つ）
+const sumEl=document.getElementById('sum'),selEl=document.getElementById('sel'),tot=document.getElementById('total');let shown=6050;
+function calc(){let s=0,names=[];document.querySelectorAll('.cat').forEach(c=>{const on=c.querySelector('.it.on');if(on){s+=+on.dataset.p;names.push(c.querySelector('.nm small').textContent+'（'+on.querySelector('.lb').textContent+'）')}});
+  selEl.textContent=names.length?names.join('＋'):'メニューを選んでください';
+  const from=shown,to=s,t0=performance.now();shown=s;tot.classList.add('bump');setTimeout(()=>tot.classList.remove('bump'),300);
+  (function a(t){const k=Math.min(1,(t-t0)/500);sumEl.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(a)})(t0)}
+document.querySelectorAll('.cat').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;const was=b.classList.contains('on');c.querySelectorAll('.it').forEach(x=>x.classList.remove('on'));if(!was)b.classList.add('on');calc()}));
+</script>
+</body></html>

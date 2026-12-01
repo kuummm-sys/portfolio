@@ -1,0 +1,152 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AO Cafe &amp; Shop（イメージ）</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--mori:#22392b;--shiro:#fbfbf8;--oat:#ece7dc;--tomato:#d9533b;--wakaba:#7a9a5b;--sub:#5d6b61;--ease:cubic-bezier(.2,.7,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e3ddd0}
+body{max-width:430px;margin:0 auto;background:var(--shiro);color:var(--mori);font-family:'Zen Maru Gothic',sans-serif;font-weight:500;font-size:14.5px;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+h1,h2,h3,p{word-break:auto-phrase}
+/* 1画面目 */
+.hero{position:relative;height:790px;overflow:hidden}
+.top{position:absolute;top:52px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.logo{font-weight:900;font-size:22px;letter-spacing:.02em}
+.logo small{display:block;font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:.06em;margin-top:-4px}
+.burger{width:42px;height:42px;border-radius:50%;background:var(--mori);display:grid;place-items:center}
+.burger i{width:16px;height:2px;background:#fff;box-shadow:0 -5px 0 #fff,0 5px 0 #fff;border-radius:2px}
+.plate{position:absolute;width:430px;height:430px;border-radius:50%;overflow:hidden;right:-120px;top:120px;box-shadow:0 30px 60px rgba(34,57,43,.18);animation:open 1.4s var(--ease) both}
+.plate img{animation:spin 90s linear infinite}
+@keyframes open{from{clip-path:circle(0% at 50% 50%);transform:rotate(-30deg)}to{clip-path:circle(50% at 50% 50%);transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dot{position:absolute;border-radius:50%;animation:bob 5s ease-in-out infinite}
+.d1{width:26px;height:26px;background:var(--tomato);left:40px;top:250px}
+.d2{width:12px;height:12px;background:var(--wakaba);left:84px;top:300px;animation-delay:-2s}
+.d3{width:8px;height:8px;background:var(--mori);left:300px;top:590px;animation-delay:-1s;opacity:.4}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.copy{position:absolute;left:24px;right:24px;bottom:40px;z-index:2}
+.copy h1{font-weight:900;font-size:36px;line-height:1.42;letter-spacing:.01em}
+.copy h1 span{display:inline-block;animation:pop .9s var(--spring) both}
+.copy h1 span:nth-of-type(2){animation-delay:.15s}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+.copy p{color:var(--sub);margin:12px 0 22px;font-size:15px;animation:pop .9s .35s var(--ease) both}
+.copy .btn{animation:pop .9s .5s var(--ease) both}
+.btn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:99px;background:var(--mori);color:#fff;font-weight:700;font-size:15px;transition:transform .3s var(--spring)}
+.btn:active{transform:scale(.96)}
+.btn.line{background:#fff;color:var(--mori);border:1.5px solid var(--mori)}
+.walk{position:absolute;left:24px;top:392px;background:#fff;border-radius:99px;padding:8px 16px 8px 12px;font-size:12.5px;font-weight:700;box-shadow:0 8px 24px rgba(34,57,43,.12);display:flex;gap:8px;align-items:center;z-index:2;animation:slide 1s .9s var(--spring) both}
+@keyframes slide{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.walk b{background:var(--tomato);color:#fff;border-radius:99px;padding:0 9px;font-size:11.5px}
+/* 出てくる動き（丸く開く） */
+.rv{opacity:0;transform:translateY(22px) scale(.97);transition:opacity .9s var(--ease),transform .9s var(--spring)}
+.rv.in{opacity:1;transform:none}
+.circ{clip-path:circle(0% at 50% 50%);transition:clip-path 1.2s var(--ease)}
+.circ.in{clip-path:circle(50% at 50% 50%)}
+/* 2画面目：エレベーター */
+.floors{padding:58px 20px 30px;background:var(--oat);border-radius:36px 36px 0 0}
+.floors h2{font-weight:900;font-size:25px;padding-left:4px}
+.floors .lead{color:var(--sub);font-size:13.5px;margin:2px 0 16px;padding-left:4px}
+.panel{display:flex;align-items:center;gap:10px;background:var(--mori);color:#fff;border-radius:99px;padding:6px 6px 6px 16px;margin-bottom:14px}
+.panel .lamp{font-size:12px;font-weight:700;flex:1;display:flex;align-items:center;gap:8px}
+.panel .lamp i{width:8px;height:8px;border-radius:50%;background:#f4c84a;box-shadow:0 0 10px #f4c84a;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.panel button{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);font-weight:900;font-size:13px;transition:.3s}
+.panel button.on{background:#f4c84a;border-color:#f4c84a;color:var(--mori);box-shadow:0 0 0 4px rgba(244,200,74,.25)}
+.fl{display:grid;grid-template-columns:62px minmax(0,1fr) 92px;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:14px 14px 14px 16px;margin-bottom:12px;position:relative;transition:opacity .5s,transform .5s var(--spring),box-shadow .5s}
+.floors.picked .fl{opacity:.45;transform:scale(.97)}
+.floors.picked .fl.on{opacity:1;transform:scale(1.02);box-shadow:0 16px 34px rgba(34,57,43,.16)}
+.fl .no{font-weight:900;font-size:30px;line-height:1;color:var(--wakaba)}
+.fl .no small{display:block;font-size:10.5px;color:var(--sub);font-weight:700;margin-top:6px}
+.fl h3{font-weight:900;font-size:min(16.5px,4.1vw);line-height:1.45}
+.fl p{font-size:12.5px;color:var(--sub);line-height:1.7;margin-top:3px}
+.fl .ph{width:92px;height:92px;border-radius:50%;overflow:hidden}
+/* 呼吸 */
+.breath{margin:22px 0 4px;background:#fff;border-radius:22px;padding:22px 18px;text-align:center}
+.breath h3{font-weight:900;font-size:17px}
+.breath p{font-size:12.5px;color:var(--sub)}
+.bwrap{position:relative;height:150px;display:grid;place-items:center;margin-top:8px}
+.bwrap .ring{position:absolute;width:140px;height:140px;border-radius:50%;border:1.5px dashed #cfd8c6}
+.bwrap .ball{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#a8c08d,var(--wakaba));animation:breathe 10s ease-in-out infinite}
+.bwrap .word{position:absolute;font-weight:900;font-size:15px;color:#fff;animation:word 10s infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}40%,55%{transform:scale(2.2)}}
+.bwrap .word::after{content:"吸って";animation:wtxt 10s infinite}
+@keyframes wtxt{0%,39%{content:"吸って"}40%,54%{content:"とめて"}55%,100%{content:"吐いて"}}
+.plates{display:flex;gap:12px;justify-content:center;margin:26px 0 6px}
+.plates div{width:100px;height:100px;border-radius:50%;overflow:hidden;box-shadow:0 10px 24px rgba(34,57,43,.14);animation:bob 4s ease-in-out infinite}
+.plates div:nth-child(2){animation-delay:-1.3s}.plates div:nth-child(3){animation-delay:-2.6s}
+/* 3画面目 */
+.events{padding:52px 20px 20px;background:var(--oat)}
+.events h2{font-weight:900;font-size:23px;padding-left:4px;margin-bottom:16px}
+.ev{background:var(--mori);color:#fff;border-radius:22px;padding:20px 20px 18px;margin-bottom:12px;position:relative;overflow:hidden;opacity:0;transform:translateX(40px);transition:opacity .8s var(--ease),transform .9s var(--spring)}
+.ev.in{opacity:1;transform:none}
+.ev::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.06);animation:bob 6s ease-in-out infinite}
+.ev .when{display:inline-block;background:#fff;color:var(--mori);border-radius:99px;padding:1px 12px;font-size:12px;font-weight:700}
+.ev h3{font-weight:900;font-size:18px;margin:8px 0 2px}
+.ev p{font-size:12.5px;opacity:.85;line-height:1.7}
+.ev .fee{position:absolute;right:20px;bottom:18px;font-weight:900;font-size:17px}
+.ev.light{background:#fff;color:var(--mori)}
+.ev.light .when{background:var(--tomato);color:#fff}
+.ev.light::after{background:rgba(217,83,59,.08)}
+.access{padding:40px 24px 34px}
+.access h2{font-weight:900;font-size:23px;margin-bottom:12px}
+.access dl{display:grid;grid-template-columns:72px 1fr;row-gap:10px;font-size:14px}
+.access dt{font-weight:900;color:var(--wakaba)}
+.access .btns{display:grid;gap:10px;margin-top:24px}
+footer{background:var(--mori);color:#dfe6df;text-align:center;padding:26px 0 30px;font-weight:900;letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.ev,.circ{opacity:1!important;transform:none!important;clip-path:none!important}}
+</style></head><body>
+<section class="hero">
+  <div class="top"><div class="logo">AO<small>Cafe &amp; Shop / Body Care / Yoga</small></div><span class="burger"><i></i></span></div>
+  <div class="plate"><img src="hero.jpg" alt=""></div>
+  <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+  <div class="walk"><b>阪急</b>春日野道駅から徒歩1分半</div>
+  <div class="copy">
+    <h1><span>路地裏の、</span><br><span>やさしい隠れ家。</span></h1>
+    <p>身体に心に、おいしくやさしいごはんと、ボディケアとヨガ。神戸・春日野道の小さな3階建てです。</p>
+    <a class="btn">ご予約・お問い合わせ</a>
+  </div>
+</section>
+
+<section class="floors" id="s2">
+  <h2 class="rv">フロアのご案内</h2>
+  <p class="lead rv">階のボタンを押すと、その階をご案内します。</p>
+  <div class="panel rv"><span class="lamp"><i></i><span id="lampTxt">ただいま 3F</span></span><button data-f="3" class="on">3F</button><button data-f="2">2F</button><button data-f="1">1F</button></div>
+  <div class="fl rv on" data-f="3"><div class="no">3F<small>YOGA</small></div><div><h3>少人数制のヨガスタジオ</h3><p>ご自宅で受けられる、オンラインレッスンもあります。</p></div><div class="ph circ"><img src="p3.jpg" alt=""></div></div>
+  <div class="fl rv" data-f="2"><div class="no">2F<small>BODY CARE</small></div><div><h3>1日2組さま限定のボディケア</h3><p>ゆっくり受けていただけるよう、ご予約制です。</p></div><div class="ph circ"><img src="p2.jpg" alt=""></div></div>
+  <div class="fl rv" data-f="1"><div class="no">1F<small>CAFE / SHOP</small></div><div><h3>カフェと、エシカルな雑貨</h3><p>栄養満点のヘルシーメニューと、人にも地球にもやさしいアイテム。</p></div><div class="ph circ"><img src="p1.jpg" alt=""></div></div>
+  <div class="breath rv"><h3>ひと呼吸、どうぞ</h3><p>円が大きくなったら吸って、小さくなったら吐いて。</p><div class="bwrap"><span class="ring"></span><span class="ball"></span><span class="word"></span></div></div>
+  <div class="plates"><div class="circ"><img src="img/09.jpg" alt=""></div><div class="circ"><img src="img/12.jpg" alt=""></div><div class="circ"><img src="img/13.jpg" alt=""></div></div>
+</section>
+
+<section class="events" id="s3">
+  <h2 class="rv">毎月の集まり</h2>
+  <div class="ev"><span class="when">毎月 第1火曜 13:00〜14:00</span><h3>書く瞑想会</h3><p>その月のテーマで、ひたすら書くジャーナリング。<br>Zoom でも参加できます（要予約）。</p><span class="fee">2,200円</span></div>
+  <div class="ev light"><span class="when">毎月 第3水曜 13:00〜16:00</span><h3>寺子屋カフェ</h3><p>お茶をしながら、その月のテーマでおしゃべり。<br>予約はいりません。</p><span class="fee">1,650円</span></div>
+</section>
+
+<section class="access">
+  <h2 class="rv">アクセス</h2>
+  <dl class="rv">
+    <dt>住所</dt><dd>神戸市中央区東雲通3-3-20</dd>
+    <dt>電車</dt><dd>阪急 春日野道駅 西出口から徒歩1分半</dd>
+    <dt>ご予約</dt><dd>LINE・Instagram の DM・お問い合わせから</dd>
+  </dl>
+  <div class="btns rv"><a class="btn">LINE で予約する</a><a class="btn line">Instagram の DM で聞く</a></div>
+</section>
+<footer>AO Cafe &amp; Shop</footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2});
+document.querySelectorAll('.rv,.circ,.ev').forEach((el,i)=>{if(el.classList.contains('ev'))el.style.transitionDelay=(el.previousElementSibling.classList.contains('ev')?180:0)+'ms';io.observe(el)});
+document.querySelectorAll('.plates .circ').forEach((el,i)=>el.style.transitionDelay=(i*150)+'ms');
+// エレベーター
+const sec=document.querySelector('.floors'),btns=sec.querySelectorAll('.panel button'),fls=sec.querySelectorAll('.fl'),lamp=document.getElementById('lampTxt');
+let auto=true,cur=3;
+function go(f){cur=f;btns.forEach(b=>b.classList.toggle('on',+b.dataset.f===f));fls.forEach(c=>c.classList.toggle('on',+c.dataset.f===f));sec.classList.add('picked');lamp.textContent='ただいま '+f+'F';}
+btns.forEach(b=>b.addEventListener('click',()=>{auto=false;go(+b.dataset.f)}));
+const seen=new IntersectionObserver(es=>{if(es[0].isIntersecting){seen.disconnect();setTimeout(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const t=setInterval(()=>{if(!auto)return clearInterval(t);go(cur===1?3:cur-1)},2600)}},1200)}},{threshold:.4});
+seen.observe(sec.querySelector('.panel'));
+</script>
+</body></html>

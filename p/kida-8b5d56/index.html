@@ -1,0 +1,187 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KiDA Gallery（イメージ）</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--walnut:#4a3426;--esp:#231a15;--kraft:#c9a77c;--milk:#f7f4ef;--sig:#d4622a;--sub:#6d6158;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#1c1511}
+body{max-width:430px;margin:0 auto;background:var(--milk);color:var(--esp);font-family:'Zen Kaku Gothic New',sans-serif;font-weight:500;font-size:14.5px;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+h1,h2,h3,p{word-break:auto-phrase}
+/* 1画面目 */
+.hero{position:relative;height:790px;overflow:hidden;color:#fff}
+.hero>img{position:absolute;inset:0;animation:pan 20s ease-in-out infinite alternate}
+@keyframes pan{from{transform:scale(1.1) translateX(-10px)}to{transform:scale(1.1) translateX(10px)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,14,.35),rgba(25,18,14,0) 35%,rgba(25,18,14,.15) 55%,rgba(25,18,14,.85))}
+.plaque{position:absolute;z-index:2;left:50%;top:84px;margin-left:-118px;width:236px;background:var(--milk);color:var(--walnut);padding:14px 16px 12px;border-radius:3px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35);outline:1px solid var(--walnut);outline-offset:-6px;transform-origin:50% -46px;animation:swing 4.5s ease-in-out both}
+@keyframes swing{0%{transform:rotate(-14deg)}20%{transform:rotate(9deg)}40%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}80%{transform:rotate(-1.6deg)}100%{transform:rotate(-1.2deg)}}
+.plaque::before,.plaque::after{content:"";position:absolute;top:-46px;width:1.5px;height:50px;background:rgba(255,255,255,.75)}
+.plaque::before{left:22px;transform:rotate(-14deg)}.plaque::after{right:22px;transform:rotate(14deg)}
+.plaque b{display:block;font-family:'Zen Antique';font-weight:400;font-size:28px;letter-spacing:.06em;line-height:1.2}
+.plaque small{font-size:10.5px;letter-spacing:.12em;white-space:nowrap}
+.steam{position:absolute;z-index:2;right:46px;top:300px;width:80px;height:140px}
+.steam path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:3;stroke-linecap:round;filter:blur(1.5px);animation:rise 4s ease-in infinite;opacity:0}
+.steam path:nth-child(2){animation-delay:1.3s}.steam path:nth-child(3){animation-delay:2.6s}
+@keyframes rise{0%{opacity:0;transform:translateY(30px) scaleY(.7)}30%{opacity:.8}100%{opacity:0;transform:translateY(-40px) scaleY(1.2)}}
+.copy{position:absolute;z-index:2;left:22px;right:22px;bottom:30px}
+.copy h1{font-family:'Zen Antique';font-weight:400;font-size:35px;line-height:1.45;letter-spacing:.04em}
+.copy h1 span{display:inline-block;clip-path:inset(0 100% 0 0);animation:write 1.4s var(--ease) forwards}
+.copy h1 span:nth-of-type(1){animation-delay:1.2s}.copy h1 span:nth-of-type(2){animation-delay:1.9s}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+.chips{display:flex;gap:8px;margin:16px 0 18px}
+.chips span{border:1px solid rgba(255,255,255,.7);border-radius:99px;padding:2px 12px;font-size:12.5px;animation:fade .8s var(--ease) both}
+.chips span:nth-child(1){animation-delay:2.6s}.chips span:nth-child(2){animation-delay:2.75s}.chips span:nth-child(3){animation-delay:2.9s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.copy .btn{animation:fade .8s 3.1s var(--ease) both}
+.btn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:4px;background:var(--kraft);color:var(--esp);font-weight:700;font-size:15px;text-decoration:none}
+.btn.dk{background:var(--walnut);color:#fff}
+.btn.ln{background:transparent;border:1.5px solid var(--walnut);color:var(--walnut)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+/* 2画面目：木の板を張るように */
+.made{padding:56px 22px 40px}
+.made h2{font-family:'Zen Antique';font-weight:400;font-size:27px;line-height:1.45;letter-spacing:.04em}
+.made>p{color:var(--sub);margin:12px 0 22px}
+.made .ph{height:230px;border-radius:4px;overflow:hidden;position:relative}
+.made .ph::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#6b4a35 0 38px,#5a3f2d 38px 40px);transform-origin:right;transition:transform 1.3s var(--ease)}
+.made .ph.in::after{transform:scaleX(0)}
+.hand{list-style:none;margin-top:20px}
+.hand li{display:grid;grid-template-columns:110px 1fr;padding:12px 0;font-size:13.5px;position:relative}
+.hand li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#d9cfc3;transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease)}
+.hand.in li::after{transform:none}
+.hand li b{font-family:'Zen Antique';font-weight:400;font-size:16px;color:var(--walnut)}
+/* 3画面目：看板のお品書き */
+.board-wrap{padding:8px 16px 30px}
+.board{position:relative;color:#f3e9da;border-radius:6px;padding:34px 24px 26px;background:repeating-linear-gradient(92deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px),repeating-linear-gradient(88deg,rgba(0,0,0,.08) 0 1px,transparent 1px 23px),linear-gradient(180deg,#5a3f2d,#3f2b1f);box-shadow:inset 0 0 0 6px #6b4a35,inset 0 0 0 7px #2c1e15,0 18px 34px rgba(35,26,21,.28);transform-origin:50% 0;opacity:0;transform:translateY(-30px) rotate(-3deg)}
+.board.in{animation:hang 1.6s var(--ease) forwards}
+@keyframes hang{0%{opacity:0;transform:translateY(-30px) rotate(-3deg)}40%{opacity:1;transform:translateY(0) rotate(1.6deg)}70%{transform:rotate(-.6deg)}100%{opacity:1;transform:none}}
+.nail{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8e0d4,#8d8478)}
+.n1{left:14px;top:14px}.n2{right:14px;top:14px}.n3{left:14px;bottom:14px}.n4{right:14px;bottom:14px}
+.board h2{font-family:'Zen Antique';font-weight:400;font-size:26px;text-align:center;letter-spacing:.12em}
+.size{display:flex;justify-content:center;margin:12px 0 10px}
+.size div{display:flex;background:rgba(0,0,0,.28);border-radius:99px;padding:3px;position:relative}
+.size i{position:absolute;top:3px;left:3px;width:64px;height:30px;border-radius:99px;background:var(--kraft);transition:transform .35s var(--ease)}
+.size.t i{transform:translateX(64px)}
+.size button{position:relative;width:64px;height:30px;font-size:12.5px;font-weight:700;color:#f3e9da;transition:color .3s}
+.size:not(.t) button[data-s="S"],.size.t button[data-s="T"]{color:var(--esp)}
+.row{display:grid;grid-template-columns:1fr 70px;align-items:baseline;padding:9px 0;border-bottom:1px dashed rgba(243,233,218,.25);font-size:14.5px;clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease)}
+.board.in .row{clip-path:inset(0 0 0 0)}
+.row .pr{text-align:right;font-variant-numeric:tabular-nums;display:inline-block;transition:transform .3s}
+.row .pr.flip{animation:flip .45s var(--ease)}
+@keyframes flip{0%{transform:translateY(0);opacity:1}45%{transform:translateY(-8px);opacity:0}55%{transform:translateY(8px);opacity:0}100%{transform:none;opacity:1}}
+.row .pr small{font-size:11px;margin-left:1px}
+.limited{margin-top:18px;background:rgba(201,167,124,.16);border-radius:4px;padding:12px 14px;font-size:13px}
+.limited b{font-family:'Zen Antique';font-weight:400;font-size:15px;color:var(--kraft);display:block}
+/* ドリップ */
+.drip{margin:0 16px 28px;background:#fff;border-radius:6px;padding:22px 18px 18px;display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;box-shadow:0 1px 0 #e5ddd2}
+.drip h3{font-family:'Zen Antique';font-weight:400;font-size:19px;line-height:1.4}
+.drip p{font-size:12.5px;color:var(--sub);line-height:1.7;margin:4px 0 10px}
+.drip .go{background:var(--walnut);color:#fff;border-radius:99px;padding:7px 18px;font-size:13px;font-weight:700}
+.dset{position:relative;height:150px}
+.kettle{position:absolute;left:4px;top:6px;width:64px;height:40px;transform-origin:60px 30px;transition:transform .6s var(--ease)}
+.drip.pour .kettle{transform:rotate(-24deg) translate(-4px,4px)}
+.stream{position:absolute;left:62px;top:36px;width:2.5px;height:0;background:#c9a77c;border-radius:2px;transition:height .4s}
+.drip.pour .stream{height:42px}
+.dripper{position:absolute;left:38px;top:76px;width:52px;height:26px;background:#e8e0d4;clip-path:polygon(0 0,100% 0,72% 100%,28% 100%)}
+.cup{position:absolute;left:36px;top:104px;width:56px;height:42px;border:3px solid var(--walnut);border-top:0;border-radius:0 0 14px 14px;overflow:hidden}
+.cup::after{content:"";position:absolute;right:-14px;top:6px;width:12px;height:18px;border:3px solid var(--walnut);border-left:0;border-radius:0 10px 10px 0}
+.cup i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#7a4a26,#3b2414);transition:height 4s linear}
+.drop{position:absolute;left:62px;top:102px;width:4px;height:6px;border-radius:50%;background:#5a3418;opacity:0}
+.drip.pour .drop{animation:drop .5s infinite}
+@keyframes drop{0%{opacity:1;transform:translateY(-4px)}100%{opacity:0;transform:translateY(12px)}}
+.biker{margin:0 16px;display:grid;grid-template-columns:130px 1fr;background:var(--sig);color:#fff;border-radius:6px;overflow:hidden;position:relative}
+.biker div{padding:16px 16px 14px}
+.biker b{font-family:'Zen Antique';font-weight:400;font-size:19px;display:block;line-height:1.4}
+.biker p{font-size:12.5px;line-height:1.7;margin-top:4px}
+.road{position:absolute;left:130px;right:0;bottom:6px;height:16px;overflow:hidden}
+.road svg{position:absolute;width:30px;height:16px;animation:ride 6s linear infinite;color:rgba(255,255,255,.9)}
+@keyframes ride{from{left:-34px}to{left:100%}}
+.info{padding:36px 22px 32px}
+.info dl{display:grid;grid-template-columns:76px 1fr;row-gap:10px;font-size:14px}
+.info dt{font-family:'Zen Antique';color:var(--walnut);font-size:15px}
+.info .btns{display:grid;gap:10px;margin-top:22px}
+footer{background:var(--esp);color:#e6dccf;text-align:center;padding:26px 0 30px;font-family:'Zen Antique';letter-spacing:.1em;font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.board,.row,.copy h1 span{opacity:1!important;transform:none!important;clip-path:none!important}.made .ph::after{display:none}}
+</style></head><body>
+<section class="hero">
+  <img src="hero.jpg" alt="">
+  <div class="plaque"><b>KiDA Gallery</b><small>佐世保・小佐々のコーヒースタンド</small></div>
+  <svg class="steam" viewBox="0 0 80 140"><path d="M40 130c-14-20 14-34 0-56s12-36 0-60"/><path d="M28 130c-12-18 12-30 0-50s10-32 0-54"/><path d="M52 130c-12-18 12-30 0-50s10-32 0-54"/></svg>
+  <div class="copy">
+    <h1><span>木のぬくもりと、</span><br><span>ゆとりの一杯を。</span></h1>
+    <div class="chips"><span>10:00〜18:00</span><span>月曜定休</span><span>バイク歓迎</span></div>
+    <a class="btn">お店の場所を見る</a>
+  </div>
+</section>
+
+<section class="made" id="s2">
+  <h2 class="rv">壁も扉も、<br>職人の手仕事です。</h2>
+  <p class="rv">KiDA Gallery は、木田プラスの職人たちが仕上げたコーヒースタンド兼ギャラリー。一杯ずつ丁寧に淹れるスペシャルティコーヒーと、木工家具が並ぶ穏やかな空間です。</p>
+  <div class="ph io"><img src="img/01.jpg" alt=""></div>
+  <ul class="hand io">
+    <li><b>壁と扉</b>職人たちの手仕事で仕上げました</li>
+    <li><b>什器と照明</b>塗装や看板の技術を生かしています</li>
+    <li><b>時計と写真</b>オリジナルの時計とフォトキャンバス</li>
+  </ul>
+</section>
+
+<section class="board-wrap" id="s3">
+  <div class="board io">
+    <i class="nail n1"></i><i class="nail n2"></i><i class="nail n3"></i><i class="nail n4"></i>
+    <h2>お品書き</h2>
+    <div class="size" id="size"><div><i></i><button data-s="S">S</button><button data-s="T">T</button></div></div>
+    <div class="row"><span>本日のドリップ</span><span class="pr" data-s="420" data-t="470"></span></div>
+    <div class="row"><span>カフェラテ</span><span class="pr" data-s="450" data-t="500"></span></div>
+    <div class="row"><span>ソイラテ</span><span class="pr" data-s="470" data-t="520"></span></div>
+    <div class="row"><span>カフェモカ</span><span class="pr" data-s="520" data-t="570"></span></div>
+    <div class="row"><span>チョコレートフローズン</span><span class="pr" data-s="550" data-t="600"></span></div>
+    <div class="row"><span>ゆず紅茶</span><span class="pr" data-s="400" data-t=""></span></div>
+    <div class="limited"><b>11月の限定</b>ハニーシナモンラテ ／ むらさきイモラテ</div>
+  </div>
+</section>
+
+<section class="drip rv" id="drip">
+  <div class="dset">
+    <svg class="kettle" viewBox="0 0 64 40"><path d="M10 14h34a6 6 0 0 1 6 6v14a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="#4a3426"/><path d="M50 20l12-10" stroke="#4a3426" stroke-width="3" stroke-linecap="round"/><path d="M16 14c2-8 22-8 24 0" stroke="#4a3426" stroke-width="3" fill="none"/></svg>
+    <span class="stream"></span><span class="dripper"></span><span class="drop"></span>
+    <span class="cup"><i id="fill"></i></span>
+  </div>
+  <div><h3>一杯ずつ、<br>丁寧に淹れます</h3><p id="dmsg">ボタンを押すと、ドリップが始まります。</p><button class="go" id="go">淹れてみる</button></div>
+</section>
+
+<section class="biker">
+  <img src="p3.jpg" alt="">
+  <div><b>バイク乗り、<br>大歓迎。</b><p>来てくださったバイクを、写真のページで紹介しています。</p></div>
+  <div class="road"><svg viewBox="0 0 30 16"><circle cx="6" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 11l6-7h7l5 7M12 4l3 7h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+</section>
+
+<section class="info">
+  <dl class="rv">
+    <dt>営業</dt><dd>10:00〜18:00（月曜定休）</dd>
+    <dt>住所</dt><dd>長崎県佐世保市小佐々町黒石189-5</dd>
+    <dt>お知らせ</dt><dd>急な変更は Instagram でお知らせします</dd>
+  </dl>
+  <div class="btns rv"><a class="btn dk">お店の場所を見る</a><a class="btn ln">Instagram を見る</a></div>
+</section>
+<footer>KiDA Gallery</footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2});
+document.querySelectorAll('.rv,.io').forEach(el=>io.observe(el));
+document.querySelectorAll('.row').forEach((r,i)=>r.style.transitionDelay=(500+i*140)+'ms');
+// S と T
+const size=document.getElementById('size'),prs=document.querySelectorAll('.pr');
+function setSize(s,anim){size.classList.toggle('t',s==='T');prs.forEach(p=>{const v=s==='T'?p.dataset.t:p.dataset.s;const html=v?`${v}<small>円</small>`:'<small>—</small>';
+  if(anim){p.classList.remove('flip');void p.offsetWidth;p.classList.add('flip');setTimeout(()=>p.innerHTML=html,200)}else p.innerHTML=html})}
+setSize('S',false);
+size.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSize(b.dataset.s,true)});
+// ドリップ
+const drip=document.getElementById('drip'),fill=document.getElementById('fill'),go=document.getElementById('go'),dmsg=document.getElementById('dmsg');let busy=false;
+go.addEventListener('click',()=>{if(busy)return;busy=true;fill.style.transition='none';fill.style.height='0';void fill.offsetWidth;fill.style.transition='';
+  drip.classList.add('pour');dmsg.textContent='蒸らして、ゆっくり注いでいます……';go.textContent='抽出中';
+  setTimeout(()=>{fill.style.height='70%'},100);
+  setTimeout(()=>{drip.classList.remove('pour');dmsg.textContent='できあがり。お店で、どうぞ。';go.textContent='もう一杯';busy=false},4200)});
+</script>
+</body></html>
