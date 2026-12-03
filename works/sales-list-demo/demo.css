@@ -1,0 +1,206 @@
+/* 営業先リストの自動作成デモ。色と書体は town.css の決まり（DESIGN.md）に合わせる */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sl-page .sl-demo{padding-top:0}
+.sl-app{border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 18px 50px -30px rgba(31,42,55,.35);padding:clamp(16px,2.6vw,28px)}
+
+/* 条件 */
+.sl-cond{display:grid;grid-template-columns:auto 1fr auto;gap:18px 28px;align-items:end;padding-bottom:clamp(16px,2.4vw,24px);border-bottom:1px solid var(--line)}
+.sl-field{display:grid;gap:8px;min-width:0}
+.sl-lbl{font:500 12px "IBM Plex Mono","Zen Kaku Gothic New",sans-serif;letter-spacing:.06em;color:var(--sub)}
+.sl-lbl small{font-size:11px;margin-left:4px}
+.sl-seg{display:inline-flex;background:var(--gray);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.sl-seg button,.sl-chips button,.sl-tabs button{font:inherit;cursor:pointer;border:0;background:none;color:var(--ink)}
+.sl-seg button{padding:7px 14px;border-radius:7px;font-size:14px;font-weight:700;white-space:nowrap;transition:background .2s var(--ease),color .2s var(--ease)}
+.sl-seg button[aria-checked=true]{background:#fff;color:var(--teal);box-shadow:0 1px 4px rgba(31,42,55,.12)}
+.sl-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sl-chips button{padding:6px 14px;border:1px solid #d5dddc;border-radius:99px;font-size:14px;font-weight:700;transition:all .2s var(--ease)}
+.sl-chips button[aria-pressed=true]{background:var(--tl);border-color:var(--teal);color:var(--teal-d)}
+.sl-chips button[aria-pressed=true]::before{content:"✓ ";}
+.sl-chips button:hover{border-color:var(--teal)}
+.sl-field-go{justify-items:end;text-align:right}
+.sl-go{min-width:180px;font-size:16px}
+.sl-go:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.sl-hint{font-size:12px;color:var(--sub);margin:0}
+:is(.sl-seg,.sl-chips,.sl-tabs) button:focus-visible,.sl-table tr:focus-visible,.sl-pin:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* 地図と進み具合 */
+.sl-stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(14px,2vw,24px);padding-top:clamp(16px,2.4vw,24px)}
+.sl-mapbox{position:relative}
+.sl-map{display:block;width:100%;height:auto;border-radius:18px}
+.m-bg{fill:var(--map)}
+.m-blocks rect{fill:var(--blk)}
+.m-river{fill:none;stroke:var(--river);stroke-width:22;stroke-linecap:round}
+.m-roads path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round}
+.m-roads path.wide{stroke-width:9}
+.m-label{font:500 11px "IBM Plex Mono","Zen Kaku Gothic New",sans-serif;fill:var(--sub);letter-spacing:.04em}
+.sl-pin{cursor:pointer}
+.sl-pin-in{transform-box:fill-box;transform-origin:center;animation:pinDrop .45s var(--ease) both}
+.sl-pin .halo{fill:var(--tl);opacity:.9;transition:r .2s var(--ease)}
+.sl-pin .dot{fill:var(--ink);stroke:#fff;stroke-width:2;transition:fill .3s var(--ease)}
+.sl-pin.graded.g-none .dot,.sl-pin.graded.g-C .dot{fill:var(--teal)}
+.sl-pin.graded.g-B .dot{fill:#5fa29d}
+.sl-pin.graded.g-A .dot{fill:#b4c2c0}
+.sl-pin.graded.g-A .halo{opacity:.35}
+.sl-pin.graded .sl-pin-in{animation:pinPop .35s var(--ease)}
+.sl-pin.hl .halo,.sl-pin.sel .halo{r:17;fill:#cfe5e2}
+.sl-pin.sel .dot{stroke:var(--ink)}
+.sl-pin.dim{opacity:.18}
+@keyframes pinDrop{from{opacity:0;transform:translateY(-16px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes pinPop{40%{transform:scale(1.45)}}
+
+.sl-steps{list-style:none;position:absolute;left:12px;right:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.sl-steps li{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 5px;font-size:12px;font-weight:700;color:var(--sub);transition:all .3s var(--ease)}
+.sl-steps b{font:500 10px "IBM Plex Mono";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gray);color:var(--sub)}
+.sl-steps em{font-style:normal;font:500 11px "IBM Plex Mono";color:var(--sub)}
+.sl-steps li.on{color:var(--ink);border-color:#bcd6d3}
+.sl-steps li.on b{background:var(--teal);color:#fff}
+.sl-steps li.on:not(.done) b{animation:spin 1.2s linear infinite}
+.sl-steps li.done b::after{content:"";}
+@keyframes spin{50%{box-shadow:0 0 0 5px var(--tl)}}
+
+.sl-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.sl-sum div{border-top:1.5px solid var(--ink);padding:10px 2px 6px;display:grid;gap:2px}
+.sl-sum div:first-child{grid-column:1/-1}
+.sl-sum em{font:500 clamp(26px,3.4vw,40px)/1.1 "IBM Plex Mono";font-style:normal;font-variant-numeric:tabular-nums}
+.sl-sum span{font-size:13px;color:var(--sub);font-weight:700}
+.sl-sum .c-none em,.sl-sum .c-C em{color:var(--teal)}
+.sl-sum .c-A em{color:#93a3a1}
+
+/* 表 */
+.sl-sheet{margin-top:clamp(18px,2.6vw,28px);animation:fadeUp .5s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sl-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sl-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.sl-tabs button{padding:6px 12px;border-radius:8px;font-size:14px;font-weight:700;color:var(--sub);transition:all .2s var(--ease)}
+.sl-tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sl-tabs button:not([aria-pressed=true]):hover{background:var(--gray);color:var(--ink)}
+.sl-acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sl-sort{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--sub);font-weight:700}
+.sl-page select{font:inherit;font-size:14px;color:var(--ink);border:1px solid #d5dddc;border-radius:8px;padding:6px 28px 6px 10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235f6873' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;appearance:none;cursor:pointer}
+.sl-page select:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.sl-csv{padding:8px 16px;font-size:14px}
+.sl-tablewrap{overflow-x:auto;border-top:1.5px solid var(--ink)}
+.sl-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+.sl-table thead th{font:500 11px "IBM Plex Mono","Zen Kaku Gothic New",sans-serif;letter-spacing:.06em;color:var(--sub);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.sl-table tbody th,.sl-table td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.sl-table tbody th{font-weight:500}
+.sl-table tbody th b{display:block;font-weight:700}
+.sl-table tbody th small{font:500 11px "IBM Plex Mono";color:var(--sub)}
+.sl-table td{white-space:nowrap}
+.sl-table td.c-top{white-space:normal;min-width:16em;color:var(--ink)}
+.sl-table tbody tr[data-id]{cursor:pointer;transition:background .15s}
+.sl-table tbody tr[data-id]:hover{background:#f7faf9}
+.sl-table tr.enter{animation:rowIn .4s var(--ease) both}
+.sl-table tr.flash .c-g,.sl-table tr.flash .c-top{animation:cellIn .45s var(--ease)}
+@keyframes rowIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes cellIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sl-table .c-g small{margin-left:6px;font:500 12px "IBM Plex Mono";color:var(--sub)}
+.sl-table select{font-size:13px;padding:4px 26px 4px 8px}
+.sl-table tr.empty td{color:var(--sub);text-align:center;padding:28px}
+.sk{display:inline-block;width:9em;height:.8em;border-radius:4px;background:linear-gradient(90deg,var(--gray),#e9efee,var(--gray));background-size:200% 100%;animation:sk 1s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.gr{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 7px;border-radius:6px;font:500 13px "IBM Plex Mono","Zen Kaku Gothic New",sans-serif}
+.gr.g-none{background:var(--ink);color:#fff;font-size:12px;font-weight:700;font-family:"Zen Kaku Gothic New"}
+.gr.g-C{background:var(--teal);color:#fff}
+.gr.g-B{background:var(--tl);color:var(--teal-d)}
+.gr.g-A{background:var(--gray);color:#7d8a88;border:1px solid var(--line)}
+.gr.wait{color:var(--sub)}
+.sl-note{font-size:13px;color:var(--sub);margin-top:10px}
+
+/* 詳細 */
+.sl-drawer{position:fixed;inset:0 0 0 auto;width:min(440px,100%);z-index:60;pointer-events:none}
+.sl-drawer{visibility:hidden;transition:visibility 0s .36s}
+.sl-drawer.open{visibility:visible;transition:none}
+.sl-drawer-in{height:100%;overflow-y:auto;background:#fff;box-shadow:-20px 0 60px -20px rgba(31,42,55,.35);padding:28px 28px 40px;transform:translateX(104%);transition:transform .35s var(--ease);outline:none}
+.sl-drawer.open{pointer-events:auto}
+.sl-drawer.open .sl-drawer-in{transform:none}
+.sl-scrim{position:fixed;inset:0;background:rgba(31,42,55,.28);z-index:55;opacity:0;transition:opacity .25s}
+.sl-scrim.on{opacity:1}
+.sl-lock,.sl-lock body{overflow:hidden}
+.sl-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
+.sl-close:hover{border-color:var(--teal);color:var(--teal)}
+.sl-d-ind{font:500 12px "IBM Plex Mono","Zen Kaku Gothic New",sans-serif;color:var(--teal);letter-spacing:.06em}
+.sl-drawer h3{font-size:clamp(22px,2.4vw,26px);font-weight:900;line-height:1.4;margin:4px 48px 4px 0}
+.sl-d-meta{font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.sl-d-score,.sl-live-head{display:flex;gap:14px;align-items:center;border-top:1.5px solid var(--ink);margin-top:18px;padding-top:14px}
+.sl-d-score .gr,.sl-live-head .gr{min-width:52px;height:44px;font-size:22px;border-radius:10px}
+.sl-d-score p,.sl-live-head p{font-size:14px;color:var(--sub)}
+.sl-d-score b,.sl-live-head b{font:500 28px "IBM Plex Mono";color:var(--ink);margin-right:2px}
+.sl-live-head small{display:block;font-size:12px}
+.sl-checks{list-style:none;margin-top:10px}
+.sl-checks li{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sl-checks i{font-style:normal;font-weight:900;text-align:center}
+.sl-checks .ok i{color:var(--teal)}
+.sl-checks .ng i{color:var(--ink)}
+.sl-checks .ng span:first-of-type{font-weight:700}
+.sl-checks small{font:500 12px "IBM Plex Mono","Zen Kaku Gothic New",sans-serif;color:var(--sub);text-align:right}
+.open .sl-checks li,.sl-live-out .sl-checks li{animation:cellIn .4s var(--ease) both;animation-delay:calc(var(--i) * 40ms)}
+.sl-ai{margin-top:22px;background:var(--tl);border-radius:12px;padding:16px 18px}
+.sl-ai-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--teal-d)}
+.sl-ai-h small{font-weight:500;color:var(--sub);font-size:11px}
+.sl-ai-t{margin:8px 0 12px;font-size:15px;line-height:1.85}
+.sl-copy{padding:7px 14px;font-size:13px;background:#fff}
+
+/* この場で診断 */
+.sl-live{background:var(--gray)}
+.sl-livebox{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.6vw,28px)}
+.sl-live-cond{display:grid;gap:10px;align-content:start}
+.sl-live-cond select{width:100%;font-size:15px;padding:10px 32px 10px 12px}
+.sl-live-cond .btn{justify-self:start}
+.sl-live-empty{color:var(--sub);font-size:14px;border:1px dashed #cdd7d6;border-radius:12px;padding:22px;text-align:center}
+.sl-live-out .sl-live-head{margin-top:0}
+
+/* 仕組み */
+.sl-flow{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.sl-flow li{padding:18px 16px 8px;border-left:1px solid var(--line)}
+.sl-flow li:first-child{border-left:0;padding-left:0}
+.sl-flow b{font:500 12px "IBM Plex Mono";color:var(--teal);letter-spacing:.1em}
+.sl-flow h3{font-size:17px;font-weight:900;margin:6px 0 8px}
+.sl-flow p{font-size:14px;color:var(--sub);line-height:1.8}
+.sl-caveat{font-size:13px;color:var(--sub);margin-top:22px;max-width:62em}
+.sl-foot{font-size:12px;color:var(--sub);padding-block:18px 28px}
+
+@media (max-width:960px){
+  .sl-cond{grid-template-columns:1fr}
+  .sl-field-go{justify-items:stretch;text-align:left}
+  .sl-go{width:100%}
+  .sl-stage{grid-template-columns:1fr}
+  .sl-sum{grid-template-columns:repeat(5,1fr)}
+  .sl-sum div:first-child{grid-column:auto}
+  .sl-flow{grid-template-columns:1fr 1fr}
+  .sl-flow li:nth-child(odd){border-left:0;padding-left:0}
+  .sl-livebox{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .sl-seg{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .sl-seg button{padding:8px 4px;font-size:13px}
+  .sl-sum{grid-template-columns:1fr 1fr}
+  .sl-sum div:first-child{grid-column:1/-1}
+  .sl-sum em{font-size:26px}
+  .sl-steps{top:8px;left:8px;right:8px;gap:4px}
+  .sl-steps li{font-size:11px;padding:3px 9px 3px 4px}
+  .sl-steps li span{display:none}
+  .sl-steps li.on:not(.done) span{display:inline}
+  .sl-toolbar{align-items:stretch}
+  .sl-acts{justify-content:space-between;width:100%}
+  .sl-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}
+  .sl-tabs button{white-space:nowrap}
+  .sl-tablewrap{overflow:visible}
+  .sl-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sl-table,.sl-table tbody,.sl-table tr,.sl-table tbody th,.sl-table td{display:block;width:100%}
+  .sl-table tbody tr[data-id]{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 2px;border-bottom:1px solid var(--line)}
+  .sl-table tbody th,.sl-table td{border:0;padding:0}
+  .sl-table td[data-l="業種"],.sl-table td[data-l="所在地"]{grid-column:1;font-size:12px;color:var(--sub);white-space:normal}
+  .sl-table td[data-l="業種"]{display:none}
+  .sl-table td.c-g{grid-column:2;grid-row:1/3;align-self:start;text-align:right}
+  .sl-table td.c-g small{display:block;margin:2px 0 0}
+  .sl-table td.c-top{grid-column:1/-1;min-width:0;margin-top:4px}
+  .sl-table td.c-memo{grid-column:1/-1;margin-top:6px}
+  .sl-drawer{inset:auto 0 0 0;width:100%;height:88vh}
+  .sl-drawer-in{transform:translateY(104%);border-radius:18px 18px 0 0;padding:24px 20px 36px}
+  .sl-flow{grid-template-columns:1fr}
+  .sl-flow li{border-left:0;padding-left:0;border-bottom:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){
+  .sl-page *,.sl-page *::before,.sl-page *::after{animation:none!important;transition:none!important}
+}

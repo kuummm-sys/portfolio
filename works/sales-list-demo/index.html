@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>営業先リストの自動作成デモ｜Arpeda（アルペダ）</title>
+<meta name="description" content="地域と業種を選ぶと、事業者の一覧を集めて、ホームページの状態を診断し、営業に使える一言を添えた表を作る仕組みのデモです（架空のデータ）。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://arpeda.jp/works/sales-list-demo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arpeda（アルペダ）">
+<meta property="og:title" content="営業先リストの自動作成デモ｜Arpeda（アルペダ）">
+<meta property="og:description" content="地域と業種を選ぶと、事業者の一覧とホームページの診断がそろった表ができる仕組みのデモです。">
+<meta property="og:url" content="https://arpeda.jp/works/sales-list-demo/">
+<meta property="og:image" content="https://arpeda.jp/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/town.css?v=20261129e">
+<link rel="stylesheet" href="./demo.css?v=20261203c">
+<script src="/assets/js/town.js?v=20261129b" defer></script>
+<script src="./demo.js?v=20261203c" defer></script>
+</head>
+<body class="town-secondary sl-page">
+<a class="skip-town" href="#main">本文へ移動</a>
+
+<header><div class="wrap">
+  <a class="logo" href="/" aria-label="Arpeda ホーム"><i aria-hidden="true"></i>Arpeda</a>
+  <nav aria-label="メインメニュー"><a href="/services/">サービス</a><a href="/#price">料金</a><a href="/works/">実績</a><a class="c" href="/contact/">相談する</a></nav>
+</div></header>
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumb" aria-label="現在地"><a href="/">トップ</a><span aria-hidden="true">/</span><a href="/works/">実績</a><span aria-hidden="true">/</span><span>営業先リストの自動作成</span></nav>
+    <p class="eb rv" aria-hidden="true">DEMO</p>
+    <h1 class="page-title rv"><span class="ph">営業先のリストを、</span><span class="ph">地域と業種を</span><span class="ph">選ぶだけで。</span></h1>
+    <p class="page-lead rv">事業者を集め、ホームページの状態を診断し、営業に使える一言を添えた表にする仕組みです。下で実際に操作できます（事業者はすべて架空です）。</p>
+  </div>
+</section>
+
+<section class="section sl-demo" id="demo" aria-labelledby="demoTitle">
+  <div class="wrap">
+    <h2 id="demoTitle" class="sr-only">デモ</h2>
+
+    <div class="sl-app rv">
+      <form class="sl-cond" id="cond" aria-label="集める条件">
+        <div class="sl-field">
+          <span class="sl-lbl" id="lblArea">地域</span>
+          <div class="sl-seg" role="radiogroup" aria-labelledby="lblArea" id="areaSeg"></div>
+        </div>
+        <div class="sl-field">
+          <span class="sl-lbl" id="lblInd">業種<small>（いくつでも）</small></span>
+          <div class="sl-chips" role="group" aria-labelledby="lblInd" id="indChips"></div>
+        </div>
+        <div class="sl-field sl-field-go">
+          <button class="btn p sl-go" type="submit" id="goBtn">リストを集める</button>
+          <p class="sl-hint" id="condHint">業種を1つ以上選んでください</p>
+        </div>
+      </form>
+
+      <div class="sl-stage">
+        <div class="sl-mapbox">
+          <svg class="sl-map" id="map" viewBox="0 0 600 380" role="img" aria-label="選んだ地域の地図。集めた事業者がピンで表示されます"></svg>
+          <ol class="sl-steps" id="steps" aria-live="polite">
+            <li data-k="collect"><b>01</b><span>事業者を集める</span><em>0件</em></li>
+            <li data-k="check"><b>02</b><span>サイトを診断</span><em>0件</em></li>
+            <li data-k="note"><b>03</b><span>ひとことを書く</span><em>0件</em></li>
+          </ol>
+        </div>
+
+        <div class="sl-sum" id="sum" aria-live="polite">
+          <div><em data-n="all">0</em><span>集めた事業者</span></div>
+          <div class="c-none"><em data-n="none">0</em><span>サイトなし</span></div>
+          <div class="c-C"><em data-n="C">0</em><span>C 作り直し候補</span></div>
+          <div class="c-B"><em data-n="B">0</em><span>B 直す所あり</span></div>
+          <div class="c-A"><em data-n="A">0</em><span>A 問題なし</span></div>
+        </div>
+      </div>
+
+      <div class="sl-sheet" id="sheet" hidden>
+        <div class="sl-toolbar">
+          <div class="sl-tabs" role="group" aria-label="絞り込み" id="tabs">
+            <button type="button" aria-pressed="true" data-f="all">すべて</button>
+            <button type="button" aria-pressed="false" data-f="hot">営業の候補</button>
+            <button type="button" aria-pressed="false" data-f="none">サイトなし</button>
+            <button type="button" aria-pressed="false" data-f="C">C</button>
+            <button type="button" aria-pressed="false" data-f="B">B</button>
+            <button type="button" aria-pressed="false" data-f="A">A</button>
+          </div>
+          <div class="sl-acts">
+            <label class="sl-sort"><span>並べ方</span><select id="sort"><option value="score">点数の低い順</option><option value="name">名前の順</option><option value="ind">業種の順</option></select></label>
+            <button class="btn s sl-csv" type="button" id="csvBtn">CSV で書き出す</button>
+          </div>
+        </div>
+        <div class="sl-tablewrap">
+          <table class="sl-table" id="table">
+            <thead><tr><th scope="col">事業者</th><th scope="col">業種</th><th scope="col">所在地</th><th scope="col">判定</th><th scope="col">気になる点</th><th scope="col">営業メモ</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="sl-note">行を押すと、診断の中身と営業文に使える一言が開きます。営業メモはこの画面の中だけで保存されます。</p>
+      </div>
+    </div>
+
+    <aside class="sl-drawer" id="drawer" aria-hidden="true" aria-labelledby="dTitle">
+      <div class="sl-drawer-in" role="dialog" aria-modal="true" aria-labelledby="dTitle" tabindex="-1">
+        <button class="sl-close" type="button" id="dClose" aria-label="閉じる">×</button>
+        <p class="sl-d-ind" id="dInd"></p>
+        <h3 id="dTitle"></h3>
+        <p class="sl-d-meta" id="dMeta"></p>
+        <div class="sl-d-score" id="dScore"></div>
+        <ul class="sl-checks" id="dChecks"></ul>
+        <div class="sl-ai">
+          <p class="sl-ai-h"><span>営業文に使える一言</span><small>見本では定型文。本番は AI が書きます</small></p>
+          <p class="sl-ai-t" id="dAi"></p>
+          <button class="btn s sl-copy" type="button" id="dCopy">この文をコピー</button>
+        </div>
+      </div>
+    </aside>
+    <div class="sl-scrim" id="scrim" hidden></div>
+  </div>
+</section>
+
+<section class="section sl-live" id="live" aria-labelledby="liveTitle">
+  <div class="wrap">
+    <div class="section-head rv">
+      <p class="eb" aria-hidden="true">LIVE CHECK</p>
+      <h2 id="liveTitle"><span class="ph">診断の部分は、</span><span class="ph">この場で本物が動きます。</span></h2>
+      <p>上の表の診断結果は見本のデータです。ここでは、Arpeda の制作サンプル（架空のお店のホームページ）を実際に読み込んで、同じ項目を診断します。</p>
+    </div>
+    <div class="sl-livebox rv">
+      <div class="sl-live-cond">
+        <label for="liveSel" class="sl-lbl">診断するページ</label>
+        <select id="liveSel">
+          <option value="/works/08-hair-salon/">美容室のホームページ（架空）</option>
+          <option value="/works/13-seitai/">整体・もみほぐしのホームページ（架空）</option>
+          <option value="/works/15-cafe/">カフェの1枚ページ（架空）</option>
+          <option value="/works/21-gyosei-wordpress/">行政書士事務所のホームページ（架空）</option>
+          <option value="/works/09-esthe/">フェイシャルエステのホームページ（架空）</option>
+          <option value="/works/12-music-school/">音楽教室のホームページ（架空）</option>
+        </select>
+        <button class="btn p" type="button" id="liveBtn">診断する</button>
+      </div>
+      <div class="sl-live-out" id="liveOut" aria-live="polite">
+        <p class="sl-live-empty">ページを選んで「診断する」を押してください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section sl-how" aria-labelledby="howTitle">
+  <div class="wrap">
+    <div class="section-head rv">
+      <p class="eb" aria-hidden="true">HOW IT WORKS</p>
+      <h2 id="howTitle">本番の仕組み</h2>
+      <p>使ってよいデータだけを集めます。取得元の利用規約を最初に確かめ、保存してよい項目だけを表に残します。</p>
+    </div>
+    <ol class="sl-flow rv">
+      <li><b>01</b><h3>事業者を集める</h3><p>国税庁の法人番号の Web-API や、経済産業省の gBizINFO から、市区町村で絞って法人名と所在地を取ります。どちらも政府が公開しているデータです。</p></li>
+      <li><b>02</b><h3>業種を分ける</h3><p>データに業種がないときは、名前や事業内容の文から AI で業種を分けます。自信の低いものは「要確認」にして、人が見ます。</p></li>
+      <li><b>03</b><h3>サイトを診断する</h3><p>SSL、スマホ対応、検索結果の説明文、SNS 用の画像、見出し、画像の説明、更新の年などを、ページから読み取って点数にします。表示の速さは PageSpeed Insights で測ります。</p></li>
+      <li><b>04</b><h3>ひとことを書く</h3><p>数字で決まる所はプログラムで判定し、営業文に使う一言だけを AI が書きます。誇張しないよう、診断で見つかった事実だけを材料にします。</p></li>
+      <li><b>05</b><h3>表に書き出す</h3><p>Google スプレッドシートに書き出します。CSV でも取り出せます。API の鍵はお客さまのアカウントで発行し、スプレッドシートの設定欄に入れていただきます。</p></li>
+    </ol>
+    <p class="sl-caveat rv">※ Google マップ（Places API）の事業者名や住所は、規約で一覧への保存が制限されています。使う場合は、保存してよい ID と地図へのリンクだけを残します。個人のお店は法人のデータに載らないため、補い方はご相談のうえ決めます。</p>
+  </div>
+</section>
+
+<section class="closing" id="closing">
+  <div class="wrap closing-grid rv">
+    <div>
+    <h2>この仕組みを、<br>御社の営業に合わせて。</h2>
+    <p>集める地域・業種、診断の項目、表の形は、営業のやり方に合わせて変えられます。お見積り・ご相談は無料です。</p>
+    <a href="/contact/" class="btn btn-primary">お問い合わせフォームへ</a>
+    </div>
+  </div>
+</section>
+
+<p class="sl-foot wrap">※ このデモの事業者名・所在地・URL・診断結果はすべて架空です。「この場で本物が動きます」の診断だけは、Arpeda の制作サンプルを実際に読み込んでいます。</p>
+
+</main>
+
+<footer><div class="wrap"><span>© Arpeda（アルペダ）</span><nav aria-label="フッターメニュー"><a href="/services/">サービス</a><a href="/works/">実績</a><a href="/blog/">ブログ</a><a href="/about/">Arpeda について</a><a href="/contact/">お問い合わせ</a></nav></div></footer>
+
+</body>
+</html>
