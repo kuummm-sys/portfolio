@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【制作サンプル】PDF の請求書を、確認するだけの表に｜Arpeda（アルペダ）</title>
+<meta name="description" content="取引先（約20社）から月に30〜40枚の PDF の請求書が届き、請求元・請求日・支払期限・合計を手で表に打ち込んで、支払いの予定を立てている。">
+<meta name="robots" content="noindex,nofollow"><meta property="og:image" content="https://arpeda.jp/works/20-tool-invoice/og.webp"><link rel="icon" href="favicon.svg"><link rel="canonical" href="https://arpeda.jp/works/20-tool-invoice/">
+<link rel="stylesheet" href="/assets/css/arpeggio.css?v=20261014a">
+<style>
+:root{--paper:#f6f3f1;--ink:#242321;--accent:#2b59d1;--line:#d9d4cf;--mist:#cfdaf5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 var(--sans)}
+.tool-main a:not(.cta){color:#2148ae}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+
+h1,h2{font-family:"Hiragino Mincho ProN",serif;font-weight:600;line-height:1.45}h1{font-size:clamp(30px,5vw,61px);max-width:19em;margin:56px 0 30px}h2{font-size:clamp(21px,3vw,31px);margin:0 0 14px}
+section{padding:28px 0;border-bottom:1px solid var(--line)}p{margin:0;max-width:62ch}
+.preview{border:1px solid var(--line);margin:0 0 20px;background:white;padding:clamp(12px,4vw,32px);border-radius:10px}
+.preview-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:700;margin-bottom:12px}.preview-top span,figcaption{font-size:.82rem;font-weight:400;color:#554f4a}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(12px,2.2vw,16px);margin-bottom:10px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px;overflow-wrap:anywhere}th{background:var(--mist)}
+.pair,.tool-flow{display:grid;gap:12px}.pair{grid-template-columns:1fr 1fr}.pair div,.tool-flow li{border:1px solid var(--line);padding:16px}.pair div:last-child{background:var(--mist)}.tool-flow{grid-template-columns:repeat(4,1fr);padding:0;list-style-position:inside}
+.cta{display:inline-block;padding:10px 20px;margin-top:12px;border-radius:100px;background:#244cbb;color:white;text-decoration:none}
+@media(max-width:600px){h1{margin-top:32px}.pair,.tool-flow{grid-template-columns:1fr}}
+
+:root{--paper:#f6f3f1;--ink:#242424;--accent:#2b59d1;--line:#cecac8;--mist:#cfdaf5;--graphite:#4e4d4d}
+body{font-size:18px;line-height:1.85}
+
+
+
+h1,h2{word-break:keep-all;overflow-wrap:anywhere}h1{font-size:clamp(48px,5vw,64px);line-height:1.25;margin:76px 0 24px}
+h2{font-size:clamp(36px,3.4vw,44px);line-height:1.35}section{padding-block:clamp(72px,9vw,120px)}
+p{max-width:35em}.preview-top span,figcaption{font-size:14px}table{font-size:16px;line-height:1.85}
+th,td{padding:12px}.pair,.tool-flow{gap:14px}.pair div,.tool-flow li{padding:20px;background:#fff}
+
+.preview{border-radius:24px}.cta{background:var(--ink)}.mobile-label{display:none}
+a,button,input{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+
+@media(max-width:760px){
+ body{font-size:16px}h1{font-size:clamp(30px,5vw,36px);margin-top:50px}h2{font-size:clamp(26px,4vw,28px)}
+ .pair,.tool-flow{grid-template-columns:1fr}
+ table,tbody,tr,td{display:block;width:100%}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr{margin-bottom:8px;border:1px solid var(--line);border-radius:8px;padding:6px}td{border:0;padding:4px 8px}
+ .mobile-label{display:inline;margin-right:6px;font-size:14px;font-weight:700}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.invoice-demo{margin:0 0 62px}.invoice-demo figcaption{display:none;font-size:inherit;margin-bottom:14px}.invoice-demo.compare-active figcaption{display:block}
+.compare-stage{--boundary:50%;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.compare-stage article{padding:clamp(12px,4vw,44px);min-width:0;background:#fff}.compare-stage .sheet-after{background:#e8eefb}
+.mock-title{font-family:"Hiragino Mincho ProN",serif;font-weight:700;font-size:clamp(20px,3vw,34px);margin:20px 0 10px}
+.compare-stage dl{margin:18px 0 0}.compare-stage dl div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;padding:7px 0;border-top:1px solid #9aa8c8}.compare-stage dd{margin:0;font-weight:700}
+.verify,.verify-note{background:#f8e6a0}.verify-note{max-width:none;margin:14px 0 0;padding:10px 14px;border-radius:6px;font-weight:700}
+.seam,.compare-labels{display:none}.compare-control:not([hidden]){margin-top:13px}
+.compare-control input{width:100%;accent-color:var(--accent);height:32px;cursor:ew-resize}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.compare-active .compare-stage{display:grid;grid-template-columns:1fr;cursor:ew-resize;touch-action:pan-y}
+.compare-active .compare-stage article{grid-area:1/1}
+.compare-active .sheet-before{clip-path:inset(0 calc(100% - var(--boundary)) 0 0)}
+.compare-active .sheet-after{clip-path:inset(0 0 0 var(--boundary))}
+.compare-active .seam{position:absolute;inset:0 auto 0 var(--boundary);display:grid;align-items:center;width:3px;background:var(--accent);pointer-events:none}
+.seam b{transform:translateX(-50%);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:white;background:var(--accent)}
+.compare-active .compare-labels{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;font-weight:700;font-size:14px}
+.compare-active .highlight .verify{animation:verify .5s ease-out}
+@keyframes verify{from{background:#ffb441}to{background:#f8e6a0}}
+@media(max-width:520px){.compare-stage article{font-size:16px}.compare-stage dl div{display:block}.compare-active .compare-stage dl div{display:flex}}
+
+.tool-main{width:min(1120px,calc(100% - 40px));margin-inline:auto;font-family:var(--sans)}
+.tool-main h1,.tool-main h2{font-family:var(--jp-serif)}
+.tool-main section{padding-block:clamp(34px,5vw,64px)}
+.tool-main h2{margin-bottom:22px}.demo-disclaimer{font-size:14px;color:var(--graphite);margin:28px 0 56px}
+.pair{gap:0;border-block:1px solid var(--line)}.pair>div{padding:clamp(16px,4vw,46px);border:0;background:transparent}
+.pair>div+div{border-inline-start:1px solid var(--line);background:#e6edfa}
+.comparison-label{font-size:14px;font-weight:700}.comparison-metric{margin:10px 0 18px;line-height:1.2}
+.comparison-metric span{display:block;font-size:16px;margin-bottom:8px}.comparison-metric strong{display:block;font-family:var(--jp-serif);font-size:clamp(28px,5vw,64px);overflow-wrap:anywhere}
+.pair>div+div .comparison-metric strong{color:#1f47b0}
+.tool-flow{--travel:0%;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;counter-reset:flow;margin:0;padding:0}
+.tool-flow::before,.tool-flow::after{content:"";position:absolute;top:20px;left:20px;height:2px;background:var(--line);width:calc(100% - 40px)}
+.tool-flow::after{background:var(--blue);width:var(--travel);max-width:calc(100% - 40px)}
+.tool-flow li{counter-increment:flow;position:relative;z-index:1;background:none;border:0;padding:0 10px 0 0}
+.tool-flow li::before{content:counter(flow);display:grid;place-items:center;border:1px solid var(--blue);color:#1f47b0;background:var(--paper);border-radius:50%;width:42px;height:42px;margin-bottom:12px;font-weight:700}
+@media(max-width:760px){
+ .pair{grid-template-columns:repeat(2,minmax(0,1fr))}.comparison-metric strong{font-size:clamp(25px,6.5vw,40px)}
+ .tool-flow{grid-template-columns:1fr;gap:18px}.tool-flow li{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:14px}.tool-flow li::before{margin:0}
+ .tool-flow::before,.tool-flow::after{top:20px;left:20px;width:2px;height:calc(100% - 40px)}.tool-flow::after{height:var(--travel);max-height:calc(100% - 40px);max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.tool-flow::after{width:calc(100% - 40px)}}
+@media(prefers-reduced-motion:reduce) and (max-width:760px){.tool-flow::after{width:2px;height:calc(100% - 40px)}}
+
+.invoice-picker:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.invoice-picker button{padding:8px 14px;border:1px solid #6077ad;border-radius:4px;color:#1f47b0;background:#fff;font:inherit;cursor:pointer}
+.invoice-picker button[aria-pressed=true]{background:#1f47b0;color:#fff}
+.invoice-case:not([hidden])+.invoice-case:not([hidden]){margin-top:24px}
+.compare-stage article{padding:clamp(14px,4vw,42px)}.compare-stage .sheet-after{background:#e8eefb}
+.document-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin-bottom:16px}
+.document-title strong{font:700 clamp(24px,4vw,42px)/1.3 var(--jp-serif)}
+.document-title span{font-size:14px}.document-meta{display:flex;align-items:start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.document-meta>div{font-size:14px}.invoice-seal{display:inline-grid;place-items:center;color:#9b3226;border:2px double #9b3226;border-radius:50%;width:36px;height:36px;margin-left:8px}
+.compare-stage table{display:table;width:100%;border-collapse:collapse;table-layout:fixed;font-size:16px;margin:0}
+.compare-stage thead{display:table-header-group;position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+.compare-stage tbody{display:table-row-group}.compare-stage tr{display:table-row;margin:0;border:0;padding:0}.compare-stage th,.compare-stage td{display:table-cell;width:auto;border:1px solid #aeb9c7;padding:6px;line-height:1.45;overflow-wrap:anywhere}
+.invoice-lines th:first-child{width:31%}.invoice-lines th:nth-child(2){width:16%}.invoice-lines td:not(:first-child){text-align:right}
+.compare-stage .invoice-totals{width:min(100%,360px);margin:14px 0 0 auto}.compare-stage .invoice-totals div{display:flex;flex-wrap:wrap;padding:3px 0}
+.invoice-totals div:last-child{border-block:2px solid var(--ink);font-weight:700}.invoice-totals dd{margin:0}
+.spreadsheet th,.spreadsheet td{height:42px;background:#fff}.spreadsheet tr :first-child{width:28px;color:#425371;text-align:center}
+.spreadsheet .column-letters th,.spreadsheet tr>th{background:#d4e0f4}.spreadsheet .verify td{background:#f8e6a0}
+.status-ok{background:#e3f1e6}
+.compare-active .highlight .verify td{animation:verify .5s ease-out}
+@media(max-width:760px){.compare-stage:not(.compare-active .compare-stage){grid-template-columns:1fr}.compare-stage td,.compare-stage th{padding:4px 2px}.spreadsheet tr :first-child{width:21px}.invoice-picker button{font-size:14px}}
+</style><noscript><style>@media(max-width:900px){.site-header .wrap{height:auto;flex-wrap:wrap}.site-header .menu-toggle{display:none}.site-header .nav{position:static;visibility:visible;opacity:1;transform:none;display:flex;flex-direction:row;flex-wrap:wrap;padding:0;gap:8px}.site-header .nav a:not(.btn){width:auto;padding:5px 0;border:0}.site-header .nav .btn{margin:0;width:auto}}</style></noscript></head><body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="Arpeda ホーム">
+      <svg class="brand-mark" viewBox="4 4 100 92" aria-hidden="true"><path class="p1" d="M49 12 L10 90 L31 90 Z" fill="currentColor"/><path class="p2" d="M53 12 L96 90 L74 90 Z" fill="#2b59d1"/><rect class="p3" x="30" y="60" width="42" height="11" fill="currentColor"/></svg>
+      <span class="brand-word">Arpeda</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><i></i><span>メニュー</span></button>
+    <nav class="nav" id="site-nav" aria-label="メインメニュー">
+      <a href="/services/">サービス</a>
+      <a href="/#price">料金</a>
+      <a href="/works/">実績</a>
+      <a href="/contact/" class="btn btn-primary">相談する</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="tool-main"><h1>PDF の請求書を、<wbr>確認するだけの表に</h1><figure class="invoice-demo">
+<figcaption>線を左右に動かすと、請求書が表に変わります。</figcaption>
+<div class="invoice-picker" hidden aria-label="比較する請求書"><button type="button">OK の1枚</button><button type="button">合計が合わない1枚</button><button type="button">二重の1枚</button></div>
+<div class="compare-labels" aria-hidden="true"><span>届いた請求書（PDF）</span><span>読み取ったあとの表</span></div>
+<div class="invoice-case"><div class="compare-stage"><article class="sheet-before" aria-label="届いた請求書（PDF）">
+<div class="document-title"><strong>請求書</strong><span>DEMO-01</span></div>
+<div class="document-meta"><p>ひだまりケア株式会社 御中</p><div><strong>架空あおば備品</strong><span class="invoice-seal" aria-hidden="true">見本</span><br>発行日 2026-11-05<br>支払期限 2026-11-20</div></div>
+<table class="invoice-lines" aria-label="明細"><thead><tr><th scope="col">品名</th><th scope="col">数量</th><th scope="col">単価</th><th scope="col">金額</th></tr></thead><tbody><tr><td>使い捨て手袋（M）100枚入</td><td>1</td><td>1,000円</td><td>1,000円</td></tr><tr><td>使い捨て手袋（L）100枚入</td><td>1</td><td>1,000円</td><td>1,000円</td></tr><tr><td>アルコール除菌シート</td><td>1</td><td>500円</td><td>500円</td></tr><tr><td>ペーパータオル 200枚</td><td>2</td><td>500円</td><td>1,000円</td></tr></tbody></table>
+<dl class="invoice-totals"><div><dt>小計</dt><dd>3,500円</dd></div><div><dt>消費税 10%</dt><dd>350円</dd></div><div><dt>消費税 8%</dt><dd>0円</dd></div><div><dt>合計</dt><dd>3,850円</dd></div></dl>
+</article><article class="sheet-after" aria-label="読み取ったあとの表">
+<div class="document-title"><strong>請求書一覧</strong></div>
+<table class="spreadsheet" aria-label="読み取ったあとの表"><thead><tr class="column-letters"><td></td><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>請求元</td><td>請求番号</td><td>請求日</td><td>支払期限</td><td>合計</td><td>判定</td></tr>
+<tr class="sheet-result "><th scope="row">2</th><td>架空あおば備品</td><td>DEMO-01</td><td>2026-11-05</td><td>2026-11-20</td><td>3,850円</td><td>OK</td></tr>
+<tr><th scope="row">3</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">4</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">5</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+</article><span class="seam" aria-hidden="true"><b>↔</b></span></div><p class="verify-note status-ok">OK</p></div>
+<div class="invoice-case"><div class="compare-stage"><article class="sheet-before" aria-label="届いた請求書（PDF）">
+<div class="document-title"><strong>請求書</strong><span>DEMO-08</span></div>
+<div class="document-meta"><p>ひだまりケア株式会社 御中</p><div><strong>架空こもれび設備</strong><span class="invoice-seal" aria-hidden="true">見本</span><br>発行日 2026-11-05<br>支払期限 2026-11-27</div></div>
+<table class="invoice-lines" aria-label="明細"><thead><tr><th scope="col">品名</th><th scope="col">数量</th><th scope="col">単価</th><th scope="col">金額</th></tr></thead><tbody><tr><td>手すりの点検（北拠点）</td><td>1</td><td>1,700円</td><td>1,700円</td></tr><tr><td>手すりの点検（南拠点）</td><td>1</td><td>1,700円</td><td>1,700円</td></tr><tr><td>交換部品（ねじ一式）</td><td>1</td><td>500円</td><td>500円</td></tr><tr><td>出張費</td><td>2</td><td>500円</td><td>1,000円</td></tr></tbody></table>
+<dl class="invoice-totals"><div><dt>小計</dt><dd>5,000円</dd></div><div><dt>消費税 10%</dt><dd>350円</dd></div><div><dt>消費税 8%</dt><dd>120円</dd></div><div><dt>合計</dt><dd>5,470円</dd></div></dl>
+</article><article class="sheet-after" aria-label="読み取ったあとの表">
+<div class="document-title"><strong>請求書一覧</strong></div>
+<table class="spreadsheet" aria-label="読み取ったあとの表"><thead><tr class="column-letters"><td></td><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>請求元</td><td>請求番号</td><td>請求日</td><td>支払期限</td><td>合計</td><td>判定</td></tr>
+<tr class="sheet-result verify"><th scope="row">2</th><td>架空こもれび設備</td><td>DEMO-08</td><td>2026-11-05</td><td>2026-11-27</td><td>5,470円</td><td>要確認</td></tr>
+<tr><th scope="row">3</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">4</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">5</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+</article><span class="seam" aria-hidden="true"><b>↔</b></span></div><p class="verify-note ">要確認：明細の合計と小計が合いません（差 100円）</p></div>
+<div class="invoice-case"><div class="compare-stage"><article class="sheet-before" aria-label="届いた請求書（PDF）">
+<div class="document-title"><strong>請求書</strong><span>DEMO-01</span></div>
+<div class="document-meta"><p>ひだまりケア株式会社 御中</p><div><strong>架空あおば備品</strong><span class="invoice-seal" aria-hidden="true">見本</span><br>発行日 2026-11-05<br>支払期限 2026-11-20</div></div>
+<table class="invoice-lines" aria-label="明細"><thead><tr><th scope="col">品名</th><th scope="col">数量</th><th scope="col">単価</th><th scope="col">金額</th></tr></thead><tbody><tr><td>使い捨て手袋（M）100枚入</td><td>1</td><td>1,000円</td><td>1,000円</td></tr><tr><td>使い捨て手袋（L）100枚入</td><td>1</td><td>1,000円</td><td>1,000円</td></tr><tr><td>アルコール除菌シート</td><td>1</td><td>500円</td><td>500円</td></tr><tr><td>ペーパータオル 200枚</td><td>2</td><td>500円</td><td>1,000円</td></tr></tbody></table>
+<dl class="invoice-totals"><div><dt>小計</dt><dd>3,500円</dd></div><div><dt>消費税 10%</dt><dd>350円</dd></div><div><dt>消費税 8%</dt><dd>0円</dd></div><div><dt>合計</dt><dd>3,850円</dd></div></dl>
+</article><article class="sheet-after" aria-label="読み取ったあとの表">
+<div class="document-title"><strong>請求書一覧</strong></div>
+<table class="spreadsheet" aria-label="読み取ったあとの表"><thead><tr class="column-letters"><td></td><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>請求元</td><td>請求番号</td><td>請求日</td><td>支払期限</td><td>合計</td><td>判定</td></tr>
+<tr class="sheet-result verify"><th scope="row">2</th><td>架空あおば備品</td><td>DEMO-01</td><td>2026-11-05</td><td>2026-11-20</td><td>3,850円</td><td>要確認</td></tr>
+<tr><th scope="row">3</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">4</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">5</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+</article><span class="seam" aria-hidden="true"><b>↔</b></span></div><p class="verify-note ">要確認：二重の可能性</p></div>
+<div class="compare-control" hidden><input type="range" min="0" max="100" value="50" aria-label="請求書と表の境目" aria-describedby="keyboard-invoice"><span class="sr-only" id="keyboard-invoice">左右の矢印キーで、境目を動かせます</span></div>
+</figure><figure class="preview"><div class="preview-top">ひだまりケア株式会社 <span>読み取り後の表（見本）</span></div><table><thead><tr><th scope="col">請求元</th><th scope="col">合計</th><th scope="col">判定</th></tr></thead><tbody><tr><td><span class="mobile-label" aria-hidden="true">請求元</span>架空あおば備品</td><td><span class="mobile-label" aria-hidden="true">合計</span>3,850円</td><td><span class="mobile-label" aria-hidden="true">判定</span>OK</td></tr><tr><td><span class="mobile-label" aria-hidden="true">請求元</span>架空こもれび設備</td><td><span class="mobile-label" aria-hidden="true">合計</span>5,500円</td><td><span class="mobile-label" aria-hidden="true">判定</span>要確認</td></tr><tr><td><span class="mobile-label" aria-hidden="true">請求元</span>架空みなと食品</td><td><span class="mobile-label" aria-hidden="true">合計</span>4,180円</td><td><span class="mobile-label" aria-hidden="true">判定</span>OK</td></tr></tbody></table><figcaption>掲載の会社・取引先・数字はすべて架空です</figcaption></figure>
+<section><h2>困りごと</h2><p>取引先（約20社）から月に30〜40枚の PDF の請求書が届き、請求元・請求日・支払期限・合計を手で表に打ち込んで、支払いの予定を立てている。</p></section>
+<section><h2>前と後</h2><div class="pair"><div><span class="comparison-label">前</span><p class="comparison-metric"><span>35枚の手入力</span><strong>約70分</strong></p><p>請求書35枚を手で入力：約70分（1枚2分）</p></div><div><span class="comparison-label">後</span><p class="comparison-metric"><span>確認だけ</span><strong>約15分</strong></p><p>読み取りは自動。確認は要確認の数枚と全体の見直しで約15分</p></div></div></section>
+<section><h2>仕組み</h2><ol class="tool-flow" aria-label="作業の流れ"><li>PDF を受付フォルダへ</li><li>Gemini で項目を抽出</li><li>プログラムで検算</li><li>要確認の行を確認</li></ol></section>
+<section><h2>使ったもの</h2><p>Google スプレッドシート、Apps Script、Gemini</p><p>月の費用の目安：AI の利用料 月数十円ほど（35枚の場合の目安・枚数とモデルで変わる）</p></section><section><h2>お約束しないこと</h2><p>読み取りの誤りをゼロにはできません。合わない所・不確かな所を目立たせて、人の確認を短くします。</p></section>
+<section><h2>ご相談</h2><a class="cta" href="../../contact/">お問い合わせ</a></section><p class="demo-disclaimer">掲載の会社・取引先・数字はすべて架空です。作業時間は、架空の条件で見積もった目安です。</p></main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="fin" aria-hidden="true"></div>
+    <div class="foot">
+      <div>
+        <a href="/" class="brand" aria-label="Arpeda ホーム"><svg class="brand-mark" viewBox="4 4 100 92" aria-hidden="true"><path d="M49 12 L10 90 L31 90 Z" fill="currentColor"/><path d="M53 12 L96 90 L74 90 Z" fill="#2b59d1"/><rect x="30" y="60" width="42" height="11" fill="currentColor"/></svg><span class="brand-word">Arpeda</span></a>
+        <p class="foot-desc">一音ずつ、組み上げる。<br>LP・ホームページ・ライティング。</p>
+      </div>
+      <div>
+        <nav class="foot-nav" aria-label="フッターメニュー">
+          <a href="/services/">サービス</a><a href="/works/">サンプル</a><a href="/blog/">ブログ</a><a href="/about/">Arpedaについて</a><a href="/contact/">お問い合わせ</a>
+        </nav>
+        <nav class="foot-nav foot-ind" aria-label="業種別のホームページ制作"><span>業種別のホームページ制作</span><a href="/lp/seitai/">整体院・もみほぐし</a><a href="/lp/nail-eyelash/">ネイル・まつげサロン</a><a href="/lp/yoga-pilates/">ヨガ・ピラティス</a><a href="/lp/hair-salon/">美容室</a><a href="/lp/esthe/">エステサロン</a><a href="/lp/pet-grooming/">トリミング・ペット</a><a href="/lp/kojin-kyoshitsu/">個人教室</a><a href="/lp/shokunin/">電気工事・水道・板金</a></nav>
+        <dl>
+          <dt>屋号</dt><dd>Arpeda（アルペダ）</dd>
+          <dt>事業者</dt><dd>久米 優佑</dd>
+          <dt>連絡先</dt><dd><span class="mailslot" data-u="hello" data-d="arpeda.jp">hello&#8203;(at)&#8203;arpeda.jp</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>&copy; <span id="y">2026</span> Arpeda</span><span>Web制作 / AI活用支援</span></div>
+  </div>
+</footer><script>
+const demo = document.querySelector('.invoice-demo');
+const cases = [...demo.querySelectorAll('.invoice-case')];
+const picker = demo.querySelector('.invoice-picker');
+const buttons = [...picker.querySelectorAll('button')];
+const control = demo.querySelector('.compare-control');
+const range = control.querySelector('input');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let selected = 1;
+function update() {
+  const value = Number(range.value);
+  const stage = cases[selected].querySelector('.compare-stage');
+  stage.style.setProperty('--boundary', value + '%');
+  range.setAttribute('aria-valuetext', '境目 ' + value + '%');
+  stage.classList.toggle('highlight', value < 65);
+}
+function pick(index) {
+  selected = index;
+  cases.forEach((item,i) => { item.hidden = i !== index; });
+  buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
+  update();
+}
+function motion() {
+  demo.classList.toggle('compare-active', !reduce.matches);
+  control.hidden = reduce.matches;
+  update();
+}
+buttons.forEach((button,i) => button.addEventListener('click',() => pick(i)));
+picker.hidden = false;
+range.addEventListener('input',update);
+for (const stage of demo.querySelectorAll('.compare-stage')) {
+  let pointer = null;
+  function move(event) {
+    const bounds = stage.getBoundingClientRect();
+    range.value = Math.max(0, Math.min(100, Math.round(100 * (event.clientX - bounds.left) / bounds.width)));
+    update();
+  }
+  stage.addEventListener('pointerdown',event => {
+    if (reduce.matches || !event.isPrimary || event.button !== 0) return;
+    pointer = event.pointerId;
+    stage.setPointerCapture(pointer);
+    move(event);
+  });
+  stage.addEventListener('pointermove',event => { if (event.pointerId === pointer) move(event); });
+  stage.addEventListener('lostpointercapture',() => { pointer = null; });
+}
+reduce.addEventListener('change',motion);
+pick(selected);
+motion();
+</script><script>
+(() => {
+  const flow = document.querySelector('.tool-flow');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  function drawFlow() {
+    frame = 0;
+    if (reduce.matches) return;
+    const top = flow.getBoundingClientRect().top;
+    const progress = Math.min(1,Math.max(0,(innerHeight * .88 - top) / (innerHeight * .47)));
+    flow.style.setProperty('--travel', progress * 100 + '%');
+  }
+  addEventListener('scroll',() => { if (!frame && !reduce.matches) frame = requestAnimationFrame(drawFlow); },{passive:true});
+  drawFlow();
+})();
+</script><script src="/assets/js/arpeggio.js?v=20261002e" defer></script></body></html>
