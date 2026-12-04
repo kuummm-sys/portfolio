@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>コムデフルール（イメージ）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Shippori+Mincho:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box}html{background:#e1d8ce}body{max-width:430px;margin:0 auto;background:#faf6ee;color:#342f26;font:16px/1.85 'Shippori Mincho',serif}header{padding:26px 24px 0;text-align:center}.wordmark{font:600 36px/1 'Cormorant Garamond',serif;color:#643137}header small{display:block;margin-top:4px;letter-spacing:.2em}
+h1,h2,p,figure{margin:0}h1,h2{line-height:1.35;font-weight:700}h1{font-size:42px}h2{font-size:31px}img{display:block;width:100%;object-fit:cover}main{overflow:hidden}.portrait{margin:18px 38px 0;position:relative}.portrait img{height:340px;border-radius:48% 48% 0 0;object-position:center 46%}.petal{width:16px;height:24px;background:#aa4f60;border-radius:76% 18% 62% 28%;position:absolute;top:45%;left:5%;opacity:0;animation:return 1.8s ease-out both}.petal:nth-of-type(2){left:92%;top:55%;animation-delay:.16s}.petal:nth-of-type(3){left:16%;top:80%;animation-delay:.3s}
+.intro{padding:24px 25px 40px;text-align:center;animation:arrive .85s both}.intro p{margin-top:12px}.order{background:#e9ded3;padding:36px 26px 32px}.order p,.lessons p{margin-top:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;align-items:end}.pair img{height:184px}.pair img+img{height:228px}
+.lessons{padding:36px 26px}.lessons ul{padding:0;list-style:none;margin:18px 0 0;border-top:1px solid #a98981}.lessons li{padding:10px 0;border-bottom:1px solid #a98981}.contact{background:#63383b;color:#fff7ed;padding:34px 26px}.contact p{margin:10px 0}.contact a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}
+.in .pair img{animation:arrive .7s both}.in .pair img+img{animation-delay:.13s}.in li{animation:arrive .55s both}.in li:nth-child(even){animation-delay:.12s}.contact.in p{animation:arrive .6s both}
+@keyframes return{0%{opacity:0;transform:translateY(118px) rotate(100deg)}23%{opacity:.8}100%{opacity:0;transform:translate(35px,-55px) rotate(-55deg) scale(.45)}}@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+.scene{min-height:900px}
+.scene + .scene{padding-top:34px}
+.scene img{max-width:100%}
+.scene{overflow:hidden}
+.scene:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{padding-top:38px}.scene-1 .portrait img{height:520px}.scene-1 .note{color:#643137}.scene-2{background:#e9ded3}.scene-2 .lessons{background:#faf6ee}.scene-2 .pair img{height:240px}.scene-2 .pair img+img{height:310px}.scene-3{background:#63383b}.scene-3 .added{margin:40px 0 0}.scene-3 .added img{height:440px;object-fit:contain;background:#e9ded3}.scene-3.is-viewed .added img{animation:arrive .7s both}
+
+</style></head><body>
+<header><div class="wordmark">comme des fleurs</div><small>コムデフルール</small></header>
+<main><div class="scene scene-1 ">
+
+<figure class="portrait"><img src="img/02.jpg" alt="赤やピンクのバラを束ねた花飾り"><i class="petal" aria-hidden="true"></i><i class="petal" aria-hidden="true"></i><i class="petal" aria-hidden="true"></i></figure>
+<section class="intro"><h1>咲いたままの、<br>花を贈る。</h1><p>プリザーブド＆アーティフィシャルフラワー</p><p class="note">贈りもの、ブライダル、供養花。<br>一つひとつ、ご希望に沿って。</p></section>
+
+</div>
+<div class="scene scene-2 " id="s2">
+<section class="order"><h2>こんなものが<br>あったらいいな。</h2><p>ブライダルブーケから贈りもの、供養花まで。ご希望に沿ってお作りします。地方発送も承ります。</p>
+<div class="pair"><img src="img/05.jpg" alt="赤いバラを横長に並べたアレンジメント"><img src="img/06.jpg" alt="白と淡い紫の花のアレンジメント"></div></section>
+<section class="lessons"><h2>花を仕立てる時間</h2><p>レッスンは予約制です。</p><ul><li>プリザーブド＆アートフラワー</li><li>ブライダル 1dayレッスン</li><li>生花アレンジメント（毎月第3水曜）</li><li>カルトナージュ</li></ul></section>
+
+</div>
+<div class="scene scene-3 " id="s3">
+<section class="contact"><h2 id="s3b">店舗のご案内</h2><p>宮城県仙台市青葉区木町通1-4-23</p><p>月・火・木・金 11:00〜15:00<br>時間外・ほかの曜日は予約営業<br>祝日休業</p><a href="#">電話でお問い合わせ　022-215-1165</a><figure class="added"><img src="img/10.jpg" alt="オレンジ色と深い赤の花のアレンジメント"></figure><p>お電話は留守番電話でも承ります。</p></section>
+
+</div>
+</main>
+<script>
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: .15});
+  document.querySelectorAll('.scene, .scene section[id], .scene section').forEach(section => observer.observe(section));
+}
+</script><script>
+if ('IntersectionObserver' in window) {
+  const scenes = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) if (isIntersecting) {
+      target.classList.add('is-viewed');
+      scenes.unobserve(target);
+    }
+  }, {threshold: .14});
+  document.querySelectorAll('.scene').forEach(scene => scenes.observe(scene));
+}
+</script></body></html>

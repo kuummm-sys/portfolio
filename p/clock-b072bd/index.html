@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>パン工房 CLOCK（イメージ）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Noto+Sans+JP:wght@500;800&display=swap">
+<style>
+*{box-sizing:border-box}html{background:#111d24}body{max-width:430px;margin:0 auto;background:#1f303b;color:#fff5df;font:500 15px/1.75 'Noto Sans JP',sans-serif}img{width:100%;display:block;object-fit:cover}h1,h2,p,figure{margin:0}h2{font-size:28px;line-height:1.3}main{overflow:hidden}
+.sign{padding:32px 20px 16px;line-height:1.1;color:#ffc370}.sign h1{font-size:21px}.sign strong{display:block;font:700 clamp(84px,24vw,116px)/.94 'Barlow Condensed',sans-serif;letter-spacing:.035em;animation:sign .85s both}.sign p{margin-top:12px;color:#fff5df}.front img{height:275px;object-position:center 63%}
+.hours{padding:30px 23px;background:#ffc370;color:#182a33}.hours h2{text-align:center}.dial{height:168px;width:168px;border:2px solid currentColor;border-radius:100%;margin:16px auto 22px;position:relative;font:700 21px 'Barlow Condensed',sans-serif}.dial span{position:absolute}.top{top:5px;left:calc(50% - 9px)}.right{right:8px;top:43%}.bottom{bottom:6px;left:calc(50% - 5px)}.left{left:8px;top:43%}.hand{position:absolute;bottom:50%;left:calc(50% - 2px);width:4px;height:52px;background:#182a33;transform-origin:50% 100%;transform:rotate(-60deg)}.dial:after{content:"";background:#182a33;width:11px;height:11px;border-radius:50%;position:absolute;top:calc(50% - 5.5px);left:calc(50% - 5.5px)}.hours.in .hand{animation:tick 1.5s both}.hours dl{display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid}.hours dt,.hours dd{margin:0;padding:7px 0;border-bottom:1px solid}.hours dd{text-align:right}.hours p{margin-top:9px}
+.bagels{padding:32px 20px}.bagels p{margin-top:12px}.bagels img{margin-top:18px;max-height:290px;object-fit:contain;background:white}.bagels.in img{animation:sign .65s both}.place{padding:30px 20px;border-top:1px solid #d7a569}.place p{margin-top:9px}.place.in p{animation:sign .7s both}.place a{color:#ffc370;display:inline-flex;align-items:center;min-height:44px}
+@keyframes tick{0%{transform:rotate(-360deg)}55%,70%{transform:rotate(-60deg)}100%{transform:rotate(0)}}@keyframes sign{from{opacity:.45;transform:translateY(12px)}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.scene{min-height:900px}
+.scene + .scene{padding-top:34px}
+.scene img{max-width:100%}
+.scene{overflow:hidden}
+.scene:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.sign{padding-top:43px}.front img{height:322px}.scene-1 .hours{padding-bottom:32px}.scene-2{background:#ffc370;color:#192b35}.scene-2 .bagels img{height:435px;max-height:none;object-fit:cover}.flavors{margin-top:27px}.flavors dt{font-size:20px;font-weight:800;border-top:2px solid #21333b;padding:10px 0 5px}.flavors dd{margin:0 0 12px}.scene-3 .place .added img{object-fit:contain;height:380px;margin-top:35px;background:#fff}.scene-3.is-viewed .place .added{animation:sign .65s both}
+
+</style></head><body>
+
+<header class="sign"><h1>パン工房 <strong>CLOCK</strong></h1><p>和歌山市北島のベーグル専門店</p></header><main><div class="scene scene-1 ">
+
+<figure class="front"><img src="img/11.jpg" alt="オレンジ色の看板が目印のパン工房 CLOCK"></figure>
+<section class="hours"><h2>パン屋が開く時間</h2><div class="dial" aria-hidden="true"><span class="top">12</span><span class="right">3</span><span class="bottom">6</span><span class="left">9</span><i class="hand"></i></div><dl><dt>水・金・日</dt><dd>10:00〜</dd><dt>木・土</dt><dd>12:00〜</dd><dt>月・火</dt><dd>定休日</dd></dl><p>売り切れ次第閉店します。</p></section>
+
+</div>
+<div class="scene scene-2 " id="s2">
+<section class="bagels"><h2>もちもちの<br>ベーグルを。</h2><figure class="added"><img src="img/store-bagels.jpg" alt="コーヒーと、手に取ったパン工房 CLOCKのベーグル"></figure><p>日替わりのベーグルや、自家製カスタードのクリームパンも。</p><dl class="flavors"><dt>定番の一例</dt><dd>ショコラ、紅芋マロン、抹茶白玉</dd><dt>生地を味わう</dt><dd>自家製カスタードのクリームパン</dd></dl></section>
+
+</div>
+<div class="scene scene-3 " id="s3">
+<section class="place"><h2 id="s3b">お店への道</h2><p>和歌山県和歌山市北島45-6</p><p>駐車場はお店の前と第2駐車場に各4台。</p><a href="#">Instagramでお知らせを見る</a><p>水・金・日は10:00、木・土は12:00から。売り切れ次第閉店。月・火曜はお休みです。</p><figure class="added"><img src="img/03.jpg" alt="北島橋からパン工房 CLOCKまでの案内図"></figure></section>
+
+</div>
+</main>
+<script>
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: .14});
+  document.querySelectorAll('.hours,.bagels,.place').forEach(element => observer.observe(element));
+}
+</script>
+<script>
+if ('IntersectionObserver' in window) {
+  const scenes = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) if (isIntersecting) {
+      target.classList.add('is-viewed');
+      scenes.unobserve(target);
+    }
+  }, {threshold: .14});
+  document.querySelectorAll('.scene').forEach(scene => scenes.observe(scene));
+}
+</script></body></html>

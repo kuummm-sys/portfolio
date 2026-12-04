@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>switch box あけ／たて（イメージ）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Murecho:wght@500;700;900&display=swap">
+<style>
+*{box-sizing:border-box}html{background:#acd0de}body{max-width:430px;margin:0 auto;background:#fef4dd;color:#142630;font:500 16px/1.65 Murecho,sans-serif}main{overflow:hidden}h1,h2,p,figure{margin:0}h1,h2{line-height:1.25}h2{font-size:29px}img{display:block;width:100%;object-fit:cover}header{background:#142630;color:#ffefd0;padding:21px 20px 30px}.wordmark{font-size:15px;font-weight:700;margin-bottom:12px}.title{font-size:34px;font-weight:900;animation:relay .65s both}.title span{color:#f8b52c}header p{margin-top:10px}
+.box{padding:17px 18px 21px}.box details{border:2px solid #142630;background:#c8e2e9;margin:0}.box summary{min-height:48px;padding:9px 13px;cursor:pointer;background:#f8b52c;color:#142630;font-weight:900}.box details[open] summary{border-bottom:2px solid #142630}.box figure{padding:12px 12px 5px}.box img{height:190px;object-position:center 55%}.box details[open] img{animation:lid .6s both}.box figcaption{font-size:12px}.box details p{padding:0 12px 13px}
+.room{padding:28px 20px;background:#c8e2e9;border-block:2px solid #142630}.room p,.visit p{margin-top:9px}.room.in h2{animation:relay .6s both}.calendar{padding:27px 20px}.calendar p{margin:8px 0}.calendar table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}.calendar th,.calendar td{border:1px solid #73828a;padding:4px 0}.calendar th{background:#142630;color:#fff}.calendar td.closed{background:#dbe2df;color:#354752}.calendar td.open{background:#ffe3a0;font-weight:700}.calendar.in td.open{animation:signal .65s both}.calendar.in tr:nth-child(2n) td.open{animation-delay:.14s}.calendar small{font-size:12px}.visit{background:#142630;color:#ffefd0;padding:29px 20px}.visit.in p{animation:relay .55s both}.visit a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+@keyframes lid{from{clip-path:inset(0 0 85% 0)}}@keyframes relay{from{opacity:.25;transform:translateY(8px)}}@keyframes signal{from{background:#fef4dd}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.scene{min-height:900px}
+.scene + .scene{padding-top:34px}
+.scene img{max-width:100%}
+.scene{overflow:hidden}
+.scene:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.scene-1{background:#142630}.switch-top{padding:40px 18px 30px}.front-box{background:#f9b833;color:#142630;border:3px solid #ffebbe}.front-box summary{display:block;list-style:none;cursor:pointer;padding:17px 15px 12px;position:relative;box-shadow:inset 0 -4px #89601e;transform-origin:top;animation:flipLid .7s both}.front-box summary::-webkit-details-marker{display:none}.front-box summary:focus-visible{outline:3px solid #142630;outline-offset:-5px}.box-mark,.front-box small{display:block;font-weight:900}.front-box strong{display:block;font-size:clamp(43px,15vw,64px);line-height:1.25;letter-spacing:-.06em}.front-box strong span{color:#7c4209}.front-box figure{padding:9px;background:#c8e2e9;border-top:2px solid #142630}.front-box img{height:294px;object-position:50% 62%}.front-box[open] img{animation:lid .72s both}.front-box figcaption{font-size:12px;padding:4px}.switch-top h1{margin:34px 0 10px;font-size:clamp(24px,8.3vw,38px)}.scene-2{background:#c8e2e9}.uses{margin-top:36px}.uses div{border-top:2px solid #142630;padding:20px 0 24px}.uses dt{font-size:27px;font-weight:900}.uses dd{margin:7px 0 0}.scene-2.is-viewed .uses div{animation:relay .64s both}.scene-3 .visit .added{margin-top:21px;background:#fff;padding:8px}.scene-3 .visit img{object-fit:contain;height:180px}.scene-3.is-viewed .visit img{animation:relay .64s both}
+@keyframes flipLid{from{transform:perspective(500px) rotateX(-36deg)}to{transform:none}}
+
+</style></head><body>
+
+<main><div class="scene scene-1 ">
+
+<header class="switch-top">
+  <details class="front-box" open>
+    <summary><span class="box-mark">switch box</span><strong>あけ<span>／</span>たて</strong><small>ふたを開ける・閉める</small></summary>
+    <figure><img src="img/stock-stationery.jpg" alt="ノートと鉛筆、定規を並べた机"><figcaption>イメージ写真</figcaption></figure>
+  </details>
+  <h1>開けたり／閉めたり<br>入れたり／切ったり</h1>
+  <p>六角橋の貸しスペースと、雑貨・文具のお店。</p>
+</header>
+</div>
+<div class="scene scene-2 " id="s2">
+<section class="room"><h2>ものと人が出会う場所</h2><p>2012年の春分の日に始まった、雑貨屋と小さな貸しスペース。2026年3月20日に14周年を迎えました。</p><p>六角橋商店街にある路面店。貸しスペースで展示やイベントを開いています。</p><dl class="uses"><div><dt>貸しスペース</dt><dd>展示やイベントに。空き状況についてのご案内もあります。</dd></div><div><dt>雑貨・文具</dt><dd>商品やイベントの情報を随時発信しています。</dd></div><div><dt>フライヤー</dt><dd>DMやフライヤーの製作代行オプションがあります。</dd></div></dl></section>
+
+</div>
+<div class="scene scene-3 " id="s3">
+<section class="calendar"><h2>営業日の見方</h2><p>ふだんは水〜日 13:00〜18:00</p><table aria-label="通常営業のイメージ"><thead><tr><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th></tr></thead><tbody><tr><td class="closed">休</td><td class="closed">休</td><td class="open">開</td><td class="open">開</td><td class="open">開</td><td class="open">開</td><td class="open">開</td></tr></tbody></table><small>通常週のイメージです。第3日曜は休み（イベント時を除く）。</small><p>4〜10月の第3土曜は、六角橋商店街ヤミ市の日。21:30まで営業します（8月を除く）。</p></section>
+<section class="visit"><h2 id="s3b">六角橋へ</h2><p>横浜市神奈川区六角橋1-7-21<br>東急東横線 白楽駅西口から徒歩2分</p><a href="#">メールでお問い合わせ</a><figure class="added"><img src="img/01.jpg" alt="白楽駅西口から、あけ／たてまでの道順"></figure><p>変更や不定休のお知らせは、公式SNSをご確認ください。</p></section>
+
+</div>
+</main>
+<script>
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: .14});
+  document.querySelectorAll('.room,.calendar,.visit').forEach(element => observer.observe(element));
+}
+</script>
+<script>
+if ('IntersectionObserver' in window) {
+  const scenes = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) if (isIntersecting) {
+      target.classList.add('is-viewed');
+      scenes.unobserve(target);
+    }
+  }, {threshold: .14});
+  document.querySelectorAll('.scene').forEach(scene => scenes.observe(scene));
+}
+</script></body></html>

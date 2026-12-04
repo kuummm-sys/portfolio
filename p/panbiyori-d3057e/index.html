@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ぱん日和（イメージ）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap">
+<style>
+*{box-sizing:border-box}html{background:#dfbd86}body{max-width:430px;margin:0 auto;background:#fff3d7;color:#302116;font:500 15px/1.75 'M PLUS Rounded 1c',sans-serif}h1,h2,p,figure{margin:0}img{display:block;width:100%;object-fit:cover}h2{font-weight:900;font-size:27px;line-height:1.35}.masthead{background:#f1ac43;padding:20px;border-bottom:4px solid #302116}.masthead h1{font-size:48px;line-height:1.1;font-weight:900;animation:stamp .55s both}.masthead p{margin-top:8px}.hero img{height:244px}
+.board{background:#24211e;color:#fff4d7;padding:23px 18px 27px}.board ul{list-style:none;padding:0;margin:13px 0 8px}.board li{background:#36302a;border-block-end:1px solid #847059;display:flex;justify-content:space-between;gap:8px;padding:6px 12px;font-weight:700}.board li b{color:#ffe081;min-width:4.7em;text-align:center;display:inline-block;background:#231f1c;border-bottom:1px solid #a4894f}.board.in b{animation:flip .44s both}.board.in li:nth-child(even) b{animation-delay:.14s}.board small{color:#fff4d7;line-height:1.7}.bake{padding:29px 20px;background:#f9db99}.bake img{height:228px;margin:18px 0}.bake.in img{animation:lift .65s both}.bake p+p{margin-top:12px}.visit{padding:27px 20px;border-top:4px solid #301f16}.visit p{margin-top:7px}.visit.in p{animation:lift .55s both}.visit a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+@keyframes flip{from{transform:rotateX(-86deg);opacity:.6}to{transform:none}}@keyframes lift{from{opacity:.5;transform:translateY(10px)}}@keyframes stamp{from{transform:translateY(-10px) scale(.97);opacity:.2}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.scene{min-height:900px}
+.scene + .scene{padding-top:34px}
+.scene img{max-width:100%}
+.scene{overflow:hidden}
+.scene:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.masthead{padding-top:43px}.hero img{height:340px}.bread-intro{padding:27px 20px}.bread-intro img{height:241px;margin:15px 0}.scene-1.is-viewed .bread-intro img{animation:lift .6s both}.scene-2{background:#24211e}.bake .added{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.65fr);align-items:center;gap:18px}.bake .added img{margin:15px 0;height:240px}.scene-3 .visit img{height:404px;object-position:44% center;margin:28px 0 12px}.scene-3.is-viewed img{animation:lift .65s both}
+
+</style></head><body>
+
+<header class="masthead"><h1>ぱん日和</h1><p>さいたま市南区のパン屋</p></header><main><div class="scene scene-1 ">
+
+<figure class="hero"><img src="img/03.jpg" alt="焼き上がったパンが並ぶ店内の棚"></figure>
+<section class="bread-intro"><h2>今日、棚に並ぶパン。</h2><figure class="added"><img src="img/05.jpg" alt="調理パンや菓子パン"></figure><p>カルピスバターや国産小麦を使って焼いています。</p></section>
+</div>
+<div class="scene scene-2 " id="s2">
+<section class="board"><h2>パン棚の様子</h2><small>表示イメージです。実際の在庫とは異なります。</small>
+<ul><li>ハンバーガー<b aria-label="たくさん有り">◎</b></li><li>調理パン<b aria-label="たくさん有り">◎</b></li><li>カンパーニュ<b aria-label="有り">〇</b></li><li>菓子パン<b aria-label="たくさん有り">◎</b></li><li>日和食パン<b>残り2斤</b></li><li>好日食パン<b>残り0斤</b></li></ul><small>◎ たくさん有り　〇 有り<br>△ 少ない　✕ 売り切れ</small></section>
+<section class="bake"><h2>材料を選んで<br>パンを焼く。</h2><figure class="added"><img src="img/08.jpg" alt="生地を仕込む工程"><figcaption>天然酵母を使ったパンづくり</figcaption></figure><p>国産小麦と天然酵母を主体に、カルピスバターを使って焼いています。</p><p>平日 7:00〜9:00はサンドのみ販売しています（祝日を除く）。</p></section>
+
+</div>
+<div class="scene scene-3 " id="s3">
+<section class="visit"><h2 id="s3b">お店のご案内</h2><p>11:00〜15:30（売り切れ次第終了）<br>定休日　日・月・木曜</p><p>埼玉県さいたま市南区曲本1-6-10</p><a href="#">お問い合わせ</a><figure class="added"><img src="img/02.jpg" alt="ぱん日和の白い店構え"></figure><p>平日の朝の販売はサンドのみ。祝日はお休みです。</p></section>
+
+</div>
+</main>
+<script>
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: .14});
+  document.querySelectorAll('.board,.bake,.visit').forEach(element => observer.observe(element));
+}
+</script>
+<script>
+if ('IntersectionObserver' in window) {
+  const scenes = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) if (isIntersecting) {
+      target.classList.add('is-viewed');
+      scenes.unobserve(target);
+    }
+  }, {threshold: .14});
+  document.querySelectorAll('.scene').forEach(scene => scenes.observe(scene));
+}
+</script></body></html>
