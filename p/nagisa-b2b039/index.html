@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>なぎささいくる（イメージ）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=M+PLUS+1p:wght@500;800;900&display=swap">
+<style>
+*{box-sizing:border-box}
+body{max-width:430px;margin:0 auto}
+img{display:block;width:100%;object-fit:cover}
+figure,h1,h2,h3,p{margin:0}
+p+p{margin-top:.8em}
+.stage{min-height:900px;display:flow-root}
+a{color:inherit;text-underline-offset:.2em}
+a.action{display:inline-flex;align-items:center;min-height:48px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+html{background:#0d3031}body{background:#e2faef;color:#123035;font:500 16px/1.74 'M PLUS 1p',sans-serif}
+.ride{padding:40px 22px 30px}.ride .tag{text-transform:none;font-size:13px;font-weight:800;letter-spacing:.05em}.ride h1{font-size:clamp(36px,10.6vw,45px);font-weight:900;letter-spacing:-.075em;line-height:1.22;margin:15px 0}
+.spoke{position:relative;margin:24px 0 17px}.spoke img{height:316px;object-position:25% center;border:3px solid #123035}.wheel{position:absolute;right:13px;bottom:14px;width:105px;height:105px;border:5px double #145246;border-radius:50%;background:repeating-conic-gradient(#204035 0deg 2deg,#ecffe5 2deg 30deg);animation:spin 1.2s both}.wheel:before{content:"";position:absolute;inset:41%;border-radius:50%;background:#123035}.ride h2,.pit h2,.arrival h2{font-size:32px;line-height:1.33;font-weight:900}.ride p{margin-top:9px}.ride a,.arrival a{font-weight:900}.status{margin-top:16px;padding:12px;border-left:5px solid #efca55;background:#f9f0b9}
+.pit{background:#16363a;color:#e9fff4;padding:44px 22px 30px}.pit p{margin-top:10px}.pit details{border-bottom:1px solid #97baaa;padding:3px 0 9px}.pit details:first-of-type{margin-top:18px;border-top:1px solid #97baaa}.pit summary{min-height:47px;padding:10px 0;cursor:pointer;font-weight:900}.pit strong{color:#ffe081;font-size:26px}.pit details p{margin-bottom:5px}.pit img{height:184px;margin-top:21px}.pit.in img{animation:rollin .77s both}
+.arrival{background:#b5e9db;color:#123035;padding:44px 23px 30px}.arrival p{margin-top:11px}.arrival img{height:245px;object-position:center;object-fit:contain;background:#172323;margin-top:22px}.arrival.in img{animation:rollin .9s both}.arrival .dates{margin:24px 0;padding:14px;border:2px solid #123035}
+@keyframes spin{from{transform:rotate(-240deg)}}@keyframes rollin{from{transform:translateX(-13px);opacity:.45}}
+
+.keep{white-space:nowrap}
+.arrival{display:flex;flex-direction:column;justify-content:space-between;min-height:850px;padding-bottom:42px}
+.arrival img{height:auto;aspect-ratio:1054/673;max-height:245px;margin-top:16px}
+.arrival .dates{margin:18px 0}
+@media(max-width:360px){.ride h2,.pit h2,.arrival h2{font-size:27px}.pit strong{font-size:23px}.arrival a{font-size:14px}}
+</style></head><body>
+
+<header class="stage ride"><p class="tag">伊東・宇佐美の自転車店</p><h1>なぎささいくる</h1>
+<figure class="spoke"><img src="img/izu-shore.jpg" alt="伊豆の港に停めた自転車"><span class="wheel" aria-hidden="true"></span></figure>
+<h2>自転車の修理は<br>予約順に。</h2><p>自転車の修理・販売は予約制です。ご来店前にお電話でご相談ください。</p><div class="status"><strong>出張修理は休止中</strong><br>預かり修理のみ対応の案内です。</div>
+<a class="action" href="#">電話予約 0557-52-4002</a></header>
+<main><section class="stage pit" id="s2" data-motion><h2>症状から見る修理料金</h2><p>項目を押すと料金の目安が開きます。作業前に料金をご案内します。</p>
+<details open><summary>空気が抜ける · パンク修理</summary><p><strong>1,500円〜</strong><br>点検後、状況に応じた料金をご案内します。</p></details>
+<details><summary>タイヤが傷んだ · タイヤ交換</summary><p><strong>前・後 各6,800円〜</strong><br>普通車12〜27インチ、部品・作業代込み。</p></details>
+<details><summary>チューブを交換したい</summary><p><strong>前・後 各5,800円〜</strong><br>普通車12〜27インチ、部品・作業代込み。</p></details>
+<img src="img/21.jpg" alt="公式サイトで紹介されている自転車"><p>電動アシスト専用タイヤなど、車種によって異なる料金はお問い合わせください。</p></section>
+<section class="stage arrival" id="s3" data-motion><h2 id="s3b">宇佐美の作業所</h2><p>静岡県伊東市宇佐美1663-4</p><p>予約受付 9:00〜19:00<br>月曜定休・臨時休業あり</p><a class="action" href="#">予約・問い合わせ&nbsp;<span class="keep">0557-52-4002</span></a>
+<div class="dates"><strong>12月の臨時休業</strong><br>12月7日〜11日、24日</div><p>日本交通管理技術協会 自転車安全整備店。<wbr><span class="keep">保険付TSマーク取扱店。</span></p><img src="img/23.jpg" alt="公式サイトで紹介されている白い自転車"></section>
+</main>
+
+<script>
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .18 });
+  document.querySelectorAll('[data-motion]').forEach(node => observer.observe(node));
+}
+</script></body></html>

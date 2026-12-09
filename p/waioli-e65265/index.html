@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>手作り革工房 Waioli（イメージ）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Shippori+Mincho:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{max-width:430px;margin:0 auto}
+img{display:block;width:100%;object-fit:cover}
+figure,h1,h2,h3,p{margin:0}
+p+p{margin-top:.8em}
+.stage{min-height:900px;display:flow-root}
+a{color:inherit;text-underline-offset:.2em}
+a.action{display:inline-flex;align-items:center;min-height:48px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+html{background:#30251f}body{font:500 16px/1.8 'Shippori Mincho',serif;background:#efe5d1;color:#352820}
+.workbench{background:#813f28;color:#fff0d7;padding:39px 22px 31px}.imprint{padding:20px 15px;text-align:center;border:2px dashed #f4cf94;margin-bottom:24px;animation:press .73s both}
+.imprint h1{font:800 clamp(55px,19vw,78px)/1 Alegreya,serif;letter-spacing:.035em}.imprint p{font-weight:700}.workbench figure img{height:335px}.workbench figcaption{font-size:13px;margin-top:7px}.workbench h2,.seam h2,.shrine h2{font-size:31px;line-height:1.4;margin:18px 0 10px}
+.workbench p{margin-top:10px}.seam{padding:37px 22px 30px 39px;position:relative}.seam::before{content:"";position:absolute;top:40px;bottom:38px;left:18px;border-left:2px dashed #a36246;transform-origin:top}.seam.in::before{animation:sew 1.2s steps(19) both}.seam article{border-top:1px solid #9e7558;padding:13px 0}.seam h3{font-size:22px}.swatches{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}.swatches img{height:122px}.seam.in .swatches{animation:press .65s both}
+.shrine{padding:34px 22px 27px;background:#f4c89f}.street{margin-top:22px}.street img{height:330px}.shrine.in .street{animation:press .75s both}.shrine .facts{border-block:1px solid #957255;padding:13px 0;margin:15px 0}.shrine p{margin-top:7px}
+@keyframes press{from{opacity:.45;transform:scale(1.04)}}@keyframes sew{from{transform:scaleY(0)}}
+
+.keep{white-space:nowrap}
+@media(max-width:360px){.workbench h2,.seam h2,.shrine h2{font-size:26px}}
+</style></head><body>
+
+<header class="stage workbench"><div class="imprint"><p>手作り革工房</p><h1>Waioli</h1><p>岐阜・お千代保稲荷の東口</p></div>
+<figure><img src="img/05.jpg" alt="木の台に並べた、色とりどりの革"><figcaption>手に取って感じる、革と手仕事のぬくもり。</figcaption></figure>
+<h2>皮が革になる。<br>ひと針ずつ、形になる。</h2><p>お千代保稲荷の参道で、革製品をコツコツ手作りしています。</p></header>
+<main><section class="stage seam" id="s2" data-motion><h2>使い続けるための<br>手仕事</h2>
+<article><h3>ランドセルリメイク</h3><p>使い終えたランドセルを、新しい形に。</p></article>
+<article><h3>オーダーメイド</h3><p>お使いになる方に合わせた革製品をご相談ください。</p></article>
+<article><h3>修理</h3><p>革製品の修理も承ります。</p></article>
+<article><h3>バスケットボールレザー</h3><p>バスケットボールレザーを使った製品も扱っています。</p></article>
+<div class="swatches"><img src="img/10.jpg" alt="色違いの革小物"><img src="img/14.jpg" alt="革製の財布"></div><a class="action" href="#">Creemaで作品を見る</a>
+</section><section class="stage shrine" id="s3" data-motion><h2 id="s3b">東口大鳥居のそば</h2>
+<div class="facts"><p>岐阜県海津市平田町三郷2189</p><p>木曜・金曜休み。月末や祝祭日は営業します。</p><p>専用駐車場はありません。周辺に無料・有料駐車場があります。</p></div>
+<a class="action" href="#">電話 0584-51-0243</a><p>電話でのお問い合わせは<span class="keep">10:00〜16:00</span>、<span class="keep">発信番号通知</span>で。</p>
+<figure class="street"><img src="img/15.jpg" alt="参道に面した手作り革工房Waioliの店先"></figure></section></main>
+
+<script>
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .18 });
+  document.querySelectorAll('[data-motion]').forEach(node => observer.observe(node));
+}
+</script></body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>丹波JUNちゃん農園（イメージ）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+*{box-sizing:border-box}
+body{max-width:430px;margin:0 auto}
+img{display:block;width:100%;object-fit:cover}
+figure,h1,h2,h3,p{margin:0}
+p+p{margin-top:.8em}
+.stage{min-height:900px;display:flow-root}
+a{color:inherit;text-underline-offset:.2em}
+a.action{display:inline-flex;align-items:center;min-height:48px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+html{background:#2e4326}body{background:#f4ecd9;color:#243522;font:500 16px/1.75 'Zen Kaku Gothic New',sans-serif}
+.harvest{background:#dfedb4;padding:40px 21px 33px;position:relative}.harvest .mark{width:158px;object-fit:contain;margin-bottom:12px}.harvest h1{font:400 clamp(35px,10vw,43px)/1.23 'Yusei Magic',sans-serif;position:relative;z-index:1;animation:sprout 1s both}.disc{margin:23px 0 17px;overflow:hidden;border-radius:48% 4% 42% 4%;border:3px solid #2e4326;transform:rotate(-3deg)}.disc img{height:309px;transform:scale(1.1)}.harvest h2{font:400 25px/1.4 'Yusei Magic',sans-serif}.harvest p{margin-top:9px}.season{background:#2e4326;color:#fff6dc;padding:11px 13px;margin-top:20px}.season .past{font-weight:900}
+.pods{padding:46px 23px 31px;background:#f4ecd9}.pods h2,.farmgate h2{font:400 35px/1.28 'Yusei Magic',sans-serif}.pods p,.farmgate p{margin-top:12px}.pods details{border-bottom:1px solid #6d7546}.pods details:first-of-type{margin-top:24px;border-top:1px solid #6d7546}.pods summary{padding:12px 5px;font-weight:900;cursor:pointer;min-height:46px;list-style-position:inside}.pods details p{font-size:14px;margin:0 0 10px 19px}.pods.in summary{animation:sprout .67s both}.pods.in details:nth-of-type(even) summary{animation-delay:.1s}.pods img{height:174px;margin-top:17px}
+.farmgate{background:#30472b;color:#fff7df;padding:44px 23px 30px}.farmgate figure{padding:8px;background:#f8f0db;margin:20px 0}.farmgate img{height:225px;object-fit:contain}.farmgate.in figure{animation:sprout .78s both}.cost{padding:0;list-style:none;margin:15px 0}.cost li{border-top:1px solid #a7b588;display:flex;justify-content:space-between;gap:8px;padding:9px 0}
+@keyframes sprout{from{opacity:.55;transform:translateY(13px) scale(.985)}}
+
+.pods summary{padding:8px 5px;min-height:44px}
+.pods details p{line-height:1.55;margin-bottom:6px}
+.pods img{height:150px}
+@media(max-width:360px){.pods h2,.farmgate h2{font-size:30px}.harvest h2{font-size:22px}.season{font-size:14px}.cost b{white-space:nowrap}}
+</style></head><body>
+
+<header class="stage harvest"><img class="mark" src="img/01.jpg" alt="丹波JUNちゃん農園">
+<h1>山里で、何を<br>見つけますか。</h1><figure class="disc"><img src="img/04.jpg" alt="農園で育った丹波の黒枝豆"></figure>
+<h2>丹波の秋、黒枝豆の収穫</h2><p>兵庫県丹波市春日町の丹波JUNちゃん農園。秋には、実った黒枝豆を収穫する体験を紹介しています。</p>
+<div class="season"><span class="past">2026年の開催は終了</span><br>10月10日〜11月3日の土日祝・10:00〜15:00</div></header>
+<main><section class="stage pods" id="s2" data-motion><h2>丹波で、<br>土と食に触れる。</h2><p>体験の実施状況は、来園前にお問い合わせください。</p>
+<details open><summary>黒豆狩り</summary><p>秋の黒枝豆を収穫。2026年の開催は終了。</p></details>
+<details open><summary>ポン菓子</summary><p>現在、ポン菓子体験は実施していません。</p></details>
+<details open><summary>蕎麦打ち</summary><p>農園の蕎麦打ち体験。</p></details>
+<details open><summary>かまどでご飯</summary><p>かまどでお米を炊く体験。</p></details>
+<details open><summary>農家の自家焙煎珈琲</summary><p>農園で焙煎する珈琲。</p></details>
+<img src="img/field.jpg" alt="山あいに広がる丹波の田畑">
+</section><section class="stage farmgate" id="s3" data-motion><h2 id="s3b">春日町の農園へ</h2><p>兵庫県丹波市春日町下三井庄468</p><p>お出かけ前には、電話で在庫状況をご確認ください。</p><a class="action" href="#">農園へ電話 090-5257-8111</a>
+<figure><img src="img/05.jpg" alt="丹波JUNちゃん農園への案内図"></figure><h3>2026年秋の掲載価格</h3>
+<ul class="cost"><li>黒枝豆 3株<b>2,500円</b></li><li>サツマイモ 3株<b>2,000円</b></li><li>乾燥黒豆 300g<b>1,000円</b></li></ul><p>黒豆狩りは毎日放送で紹介されました。</p>
+</section></main>
+
+<script>
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .18 });
+  document.querySelectorAll('[data-motion]').forEach(node => observer.observe(node));
+}
+</script></body></html>
