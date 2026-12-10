@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>「保護されていない通信」と出るホームページ、何が起きていてどう直す？｜Arpeda（アルペダ）</title>
+<meta name="description" content="自分のホームページを開いたら、アドレスの横に「保護されていない通信」と出る。何が起きているのか、放っておくと何が困るのか、直すときの手順と、直したあとに確かめることをまとめました。">
+<meta name="arpeda:category" content="ホームページの基本">
+<meta name="arpeda:date" content="2026-12-10">
+<link rel="canonical" href="https://arpeda.jp/blog/hogo-sarete-inai-tsushin/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arpeda（アルペダ）">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="「保護されていない通信」と出るホームページ、何が起きていてどう直す？｜Arpeda（アルペダ）">
+<meta property="og:description" content="自分のホームページを開いたら、アドレスの横に「保護されていない通信」と出る。何が起きているのか、放っておくと何が困るのか、直すときの手順と、直したあとに確かめることをまとめました。">
+<meta property="og:url" content="https://arpeda.jp/blog/hogo-sarete-inai-tsushin/">
+<meta property="og:image" content="https://arpeda.jp/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="「保護されていない通信」と出るホームページ、何が起きていてどう直す？｜Arpeda（アルペダ）">
+<meta name="twitter:description" content="自分のホームページを開いたら、アドレスの横に「保護されていない通信」と出る。何が起きているのか、放っておくと何が困るのか、直すときの手順と、直したあとに確かめることをまとめました。">
+<meta name="twitter:image" content="https://arpeda.jp/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/town.css?v=20261129e">
+<script src="/assets/js/town.js?v=20261129b" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "「保護されていない通信」と出るホームページ、何が起きていてどう直す？", "description": "自分のホームページを開いたら、アドレスの横に「保護されていない通信」と出る。何が起きているのか、放っておくと何が困るのか、直すときの手順と、直したあとに確かめることをまとめました。", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://arpeda.jp/ogp.png", "inLanguage": "ja", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arpeda.jp/blog/hogo-sarete-inai-tsushin/"}, "author": {"@type": "Organization", "name": "Arpeda（アルペダ）", "@id": "https://arpeda.jp/#business"}, "publisher": {"@id": "https://arpeda.jp/#business"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://arpeda.jp/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://arpeda.jp/blog/"}, {"@type": "ListItem", "position": 3, "name": "「保護されていない通信」と出るホームページ、何が起きていてどう直す？", "item": "https://arpeda.jp/blog/hogo-sarete-inai-tsushin/"}]}</script>
+</head>
+<body class="town-secondary town-blog">
+<a class="skip-town" href="#main">本文へ移動</a>
+<header><div class="wrap">
+  <a class="logo" href="/" aria-label="Arpeda ホーム"><i aria-hidden="true"></i>Arpeda</a>
+  <nav aria-label="メインメニュー"><a href="/services/">サービス</a><a href="/#price">料金</a><a href="/works/">実績</a><a class="c" href="/contact/">相談する</a></nav>
+</div></header>
+
+<main id="main">
+<div class="wrap post-crumb"><nav class="crumb" aria-label="現在地"><a href="/">トップ</a><span aria-hidden="true">/</span><a href="/blog/">ブログ</a></nav></div>
+<article class="article town-article">
+<div class="post-intro rv"><p class="eb">ホームページの基本</p><h1><span class="ph">「保護されていない通信」と出るホームページ、</span><span class="ph">何が起きていてどう直す？</span></h1><p class="post-date"><time datetime="2026-12-10">2026.12.10</time></p>
+<p class="lead">自分のホームページを開いたら、アドレスの横に「保護されていない通信」と出ていた。お客さまから「大丈夫ですか」と聞かれて気づいた、という方もいます。ウイルスに感染したわけではありません。多くの場合、ホームページの通信を暗号化する設定が入っていないだけです。この記事では、何が起きているかと直し方を書きます。</p></div>
+
+<h2>何が起きているか</h2>
+<p>ホームページのアドレスには、「http://」で始まるものと「https://」で始まるものがあります。最後に「s」が付いているほうは、見る人とホームページの間のやり取りが暗号化されています。この暗号化の仕組みを SSL（エスエスエル）と呼びます。</p>
+<p>Google Chrome などのブラウザは、「s」のない http のページを開くと、「保護されていない通信」と表示します。暗号化されていないので、途中で中身を見られるおそれがある、という知らせです。</p>
+
+<h2>放っておくと困ること</h2>
+<ul>
+<li><strong>見た人が不安になる</strong>：特に問い合わせフォームがあるページで表示されると、名前や電話番号を入れるのをためらいます。</li>
+<li><strong>フォームの内容が守られない</strong>：暗号化されていないと、送られた内容が途中で読まれるおそれがあります。</li>
+<li><strong>検索でも不利になりうる</strong>：Googleは https を検索順位の判断材料のひとつにしていると公表しています。影響は大きくないとされていますが、直しておいて損はありません。</li>
+</ul>
+
+<h2>直し方の流れ</h2>
+<p>多くのレンタルサーバーやホームページ作成サービスでは、無料で SSL を使えます。流れはおおむね次のとおりです。</p>
+<ol>
+<li><strong>管理画面で SSL を有効にする</strong>：サーバーの管理画面に「SSL設定」「無料SSL」などの項目があります。ドメインを選んで有効にします。反映まで数十分〜1日ほどかかることがあります。</li>
+<li><strong>http から https へ自動で移るようにする</strong>：古い http のアドレスで来た人も、https のページに移るように設定します（リダイレクトと言います）。管理画面にボタンがあることが多いです。</li>
+<li><strong>ページの中の古いアドレスを直す</strong>：画像やリンクが http のままだと、https にしても警告が残ることがあります。</li>
+</ol>
+<p class="callout">Jimdo や Wix などのホームページ作成サービスでは、独自ドメインを使っていれば、SSL が最初から有効になっていることが多いです。表示が出る場合は、サービスの設定画面かヘルプを確かめてください。</p>
+
+<h2>直したあとに確かめること</h2>
+<ul>
+<li>トップページだけでなく、問い合わせページや下のほうのページも開いて、表示が消えているか</li>
+<li>「http://」で始まるアドレスを入力して、https のページに移るか</li>
+<li>問い合わせフォームから試しに送ってみて、届くか</li>
+<li>Googleビジネスプロフィールや SNS に載せているアドレスを https に直したか</li>
+</ul>
+
+<h2>自分で触るのが不安なとき</h2>
+<p>サーバーの管理画面に入れない、誰が契約しているか分からない、という場合は、まずそこを確かめる必要があります。ドメインやサーバーの名義の確かめ方は「<a href="/blog/hp-no-meigi-domain-server/">ホームページの「持ち主」は誰？</a>」にまとめています。</p>
+
+<div class="end-cta rv">
+<p>Arpeda（アルペダ）の「ホームページ ワンポイント診断」（5,000円・税込）では、SSL の設定を含めて、今のホームページの直したほうがよいところを確かめてお伝えします。何から手をつければいいか分からないときに、ご相談ください。</p>
+<p><a href="/shindan/" class="arrow-link">ワンポイント診断を見る&nbsp;&#9656;</a></p>
+</div>
+</article>
+</main>
+
+<footer><div class="wrap"><span>© Arpeda（アルペダ）</span><nav aria-label="フッターメニュー"><a href="/services/">サービス</a><a href="/works/">実績</a><a href="/blog/">ブログ</a><a href="/about/">Arpeda について</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/tokushoho/">特定商取引法に基づく表記</a></nav></div></footer>
+<div class="bar-cta" id="barCta"><span>お見積り・ご相談は無料です</span><a class="btn p" href="/contact/">相談する</a></div>
+</body>
+</html>
